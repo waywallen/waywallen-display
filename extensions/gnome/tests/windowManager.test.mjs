@@ -132,7 +132,15 @@ function setup({windows = []} = {}) {
         Wallpaper: {APPLICATION_ID: APP_ID},
         global: {display, window_manager},
     });
-    return {WindowManager, display, window_manager, skipped, idles};
+    return {
+        WindowManager, display, window_manager, skipped, idles,
+        flush() {
+            for (const [id, callback] of [...idles]) {
+                if (idles.delete(id))
+                    assert.equal(callback(), GLib.SOURCE_REMOVE);
+            }
+        },
+    };
 }
 
 function rendererTitle(overrides = {}) {
@@ -170,15 +178,26 @@ test('window-created and map skip shell transitions and keep scanout blocker as 
     assert.deepEqual(s.skipped, [actor]);
 
     s.window_manager.emit('map', actor);
-    assert.deepEqual(s.skipped, [actor, actor]);
-    assert.equal(actor.transitionsCleared, 1);
-    assert.equal(win.minimized, true);
-    assert.equal(win.skip_taskbar, true);
+    assert.deepEqual(s.skipped, [actor]);
+    assert.equal(actor.transitionsCleared, 0);
+    assert.equal(win.minimized, false);
+    assert.equal(win.skip_taskbar, false);
+    assert.equal(win.moves.length, 0);
     assert.notEqual(actor.get_last_child(), surfaceContainer);
     assert.equal(actor.get_last_child().name, 'waywallen-scanout-blocker');
     assert.equal(actor.get_last_child().visible, false);
     assert.equal(actor.get_last_child().width, 0);
     assert.equal(actor.get_last_child().height, 0);
+
+    s.window_manager.emit('map', actor);
+    win.emit('notify::title');
+    assert.equal(s.idles.size, 1);
+    s.flush();
+    assert.deepEqual(s.skipped, [actor, actor]);
+    assert.equal(actor.transitionsCleared, 1);
+    assert.equal(win.minimized, true);
+    assert.equal(win.skip_taskbar, true);
+    assert.equal(s.idles.size, 0);
 
     // Late surface/subsurface additions must never leave surface_container on top.
     const lateSubsurface = new Actor({name: 'subsurface'});
@@ -188,11 +207,16 @@ test('window-created and map skip shell transitions and keep scanout blocker as 
     // Re-unminimizing clears transitions and skips minimize animation again.
     win.minimized = false;
     win.emit('notify::minimized');
+    assert.equal(win.minimized, false);
+    s.flush();
     assert.equal(win.minimized, true);
     assert.equal(actor.transitionsCleared, 2);
     assert.equal(s.skipped.length, 3);
 
+    win.emit('position-changed');
+    assert.equal(s.idles.size, 1);
     mgr.disable();
+    assert.equal(s.idles.size, 0);
     assert.equal(actor.get_last_child(), lateSubsurface);
     assert.equal(win.handlers.size, 0);
     assert.equal(actor.handlers.size, 0);
@@ -211,15 +235,22 @@ test('already-mapped renderer window is adopted by setLauncher and cleaned on un
     mgr.enable();
 
     // Adopted via title match on enable().
-    assert.equal(win.minimized, true);
+    assert.equal(win.minimized, false);
     assert.equal(actor.get_last_child().name, 'waywallen-scanout-blocker');
 
     // Re-attaching launcher preserves tracking without duplicating blocker.
     const launcher = makeLauncher(new Set([win]));
     mgr.setLauncher(launcher);
     assert.equal(actor.children.filter(c => c.name === 'waywallen-scanout-blocker').length, 1);
+    assert.equal(s.idles.size, 1);
+    s.flush();
+    assert.equal(win.minimized, true);
+    assert.equal(win.skip_taskbar, true);
 
+    win.emit('notify::title');
+    assert.equal(s.idles.size, 1);
     win.emit('unmanaged');
+    assert.equal(s.idles.size, 0);
     assert.equal(win.handlers.size, 0);
     assert.equal(actor.handlers.size, 0);
     assert.equal(actor.get_last_child(), surfaceContainer);
@@ -246,6 +277,7 @@ test('unrelated client windows are left untouched', () => {
     assert.equal(actor.get_last_child(), surfaceContainer);
     assert.equal(win.handlers.size, 0);
     assert.equal(actor.handlers.size, 0);
+    assert.equal(s.idles.size, 0);
 
     mgr.disable();
 });
@@ -262,8 +294,19 @@ test('actor destruction before disable does not crash or leak', () => {
 
     s.window_manager.emit('map', actor);
     assert.equal(actor.get_last_child().name, 'waywallen-scanout-blocker');
+    assert.equal(s.idles.size, 1);
+
+    win.actor = null;
+    s.flush();
+    assert.equal(win.minimized, false);
+    win.actor = actor;
+    s.window_manager.emit('map', actor);
+    assert.equal(s.idles.size, 1);
 
     actor.destroy();
+    assert.equal(s.idles.size, 0);
+    s.flush();
+    assert.equal(win.minimized, false);
     mgr.disable();
     assert.equal(win.handlers.size, 0);
 });
@@ -283,12 +326,17 @@ test('window matched via launcher ownership before title update minimizes safely
     assert.deepEqual(s.skipped, [actor]);
 
     s.window_manager.emit('map', actor);
-    assert.equal(win.skip_taskbar, true);
+    assert.equal(win.skip_taskbar, false);
     assert.equal(win.minimized, false);
     assert.equal(actor.get_last_child().name, 'waywallen-scanout-blocker');
+    s.flush();
+    assert.equal(win.skip_taskbar, true);
+    assert.equal(win.minimized, false);
 
     win.title = rendererTitle();
     win.emit('notify::title');
+    assert.equal(win.minimized, false);
+    s.flush();
     assert.equal(win.minimized, true);
     assert.equal(win.skip_taskbar, true);
     assert.deepEqual(s.skipped, [actor, actor]);

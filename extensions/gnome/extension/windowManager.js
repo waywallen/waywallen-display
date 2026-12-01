@@ -21,7 +21,7 @@ class ManagedWindow {
         this._actorDestroyId = 0;
         this._scanoutBlocker = null;
         this._signals = [];
-        this._lowerIdleId = 0;
+        this._refreshIdleId = 0;
         this._states = {
             keepAtBottom: false,
             keepMinimized: false,
@@ -34,29 +34,25 @@ class ManagedWindow {
         this._signals.push(window.connect('notify::title',
             () => this._parseTitle()));
 
-        // Any raise (focus, alt-tab, etc.) → lower immediately.
         this._signals.push(window.connect_after('raised', () => {
             if (this._states.keepAtBottom)
-                this._window.lower();
+                this._queueRefresh();
         }));
 
         // Some shells try to promote our window to "above"; revert.
         this._signals.push(window.connect('notify::above', () => {
             if (this._states.keepAtBottom && this._window.above)
-                this._window.unmake_above();
+                this._queueRefresh();
         }));
 
-        // If anything unminimizes us, snap back immediately.
         this._signals.push(window.connect('notify::minimized', () => {
             if (this._states.keepMinimized && !this._window.minimized)
-                this._minimize();
+                this._queueRefresh();
         }));
 
         this._signals.push(window.connect('position-changed', () => {
-            if (this._states.keepPosition) {
-                const [x, y] = this._states.position;
-                this._window.move_frame(true, x, y);
-            }
+            if (this._states.keepPosition)
+                this._queueRefresh();
         }));
 
         if (onUnmanaged) {
@@ -70,6 +66,7 @@ class ManagedWindow {
 
     setLauncher(launcher) {
         this._launcher = launcher;
+        this._queueRefresh();
     }
 
     attachActor(actor) {
@@ -110,12 +107,14 @@ class ManagedWindow {
                     this._actor.set_child_above_sibling?.(this._scanoutBlocker, null);
             });
             this._actorDestroyId = actor.connect('destroy', () => {
+                this._cancelRefresh();
                 this._actor = null;
                 this._actorLastChildId = 0;
                 this._actorDestroyId = 0;
                 this._scanoutBlocker = null;
             });
         }
+        this._queueRefresh();
     }
 
     _detachActor() {
@@ -153,30 +152,45 @@ class ManagedWindow {
         } catch (_e) {
             // Malformed title from the renderer; keep previous state.
         }
-        this._refresh();
+        this._queueRefresh();
+    }
+
+    _queueRefresh() {
+        if (!this._window || !this._actor || this._refreshIdleId)
+            return;
+        // Mutter clears CALC_SHOWING after emitting map, so minimizing inside
+        // that signal can lose the visibility update. Apply state from idle.
+        this._refreshIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            this._refreshIdleId = 0;
+            this._refresh();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    _cancelRefresh() {
+        if (this._refreshIdleId) {
+            GLib.source_remove(this._refreshIdleId);
+            this._refreshIdleId = 0;
+        }
     }
 
     _refresh() {
-        if (!this._window)
+        if (!this._window || !this._actor ||
+            this._window.get_compositor_private?.() !== this._actor)
             return;
         if (this._states.keepAtBottom && this._window.above)
             this._window.unmake_above();
         if (this._states.keepMinimized && !this._window.minimized) {
             this._minimize();
-        } else if (this._states.keepAtBottom && !this._window.minimized &&
-                   !this._lowerIdleId) {
-            // Defer to idle: lower() before mutter assigns a stack position
-            // trips a set_stack_position_no_sync CRITICAL.
-            this._lowerIdleId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-                this._lowerIdleId = 0;
-                try { this._window?.lower(); } catch (_e) {}
-                return GLib.SOURCE_REMOVE;
-            });
+        } else if (this._states.keepAtBottom && !this._window.minimized) {
+            this._window.lower();
         }
         if (this._states.keepPosition) {
             const [x, y] = this._states.position;
             this._window.move_frame(true, x, y);
         }
+        // Minimize before setting the native exclusion, which disables minimizing.
+        this._launcher?.setWindowListVisible(this._window, false);
     }
 
     _minimize() {
@@ -199,10 +213,7 @@ class ManagedWindow {
     }
 
     disconnect() {
-        if (this._lowerIdleId) {
-            GLib.source_remove(this._lowerIdleId);
-            this._lowerIdleId = 0;
-        }
+        this._cancelRefresh();
         this._detachActor();
         if (!this._window)
             return;
@@ -226,11 +237,8 @@ export class WindowManager {
 
     setLauncher(launcher) {
         this._launcher = launcher;
-        for (const [win, mw] of this._managed.entries()) {
+        for (const mw of this._managed.values())
             mw.setLauncher(launcher);
-            if (win.minimized)
-                this._launcher?.setWindowListVisible(win, false);
-        }
         this._scanExistingWindows();
     }
 
@@ -257,8 +265,7 @@ export class WindowManager {
     _onWindowCreated(win) {
         if (!this._matches(win))
             return;
-        // Skip GNOME Shell's async map animation so completed_map finishes
-        // synchronously before connect_after('map') minimizes the window.
+        // Complete mapping without an async Shell animation racing with minimization.
         const actor = win.get_compositor_private?.();
         if (actor)
             Main.wm?.skipNextEffect?.(actor);
@@ -299,8 +306,6 @@ export class WindowManager {
                 this._managed.delete(win);
             }
         });
-        // Minimize first: setting the native exclusion disables minimizing.
-        this._launcher?.setWindowListVisible(win, false);
         this._managed.set(win, mw);
     }
 
