@@ -1,3 +1,12 @@
+<release version="0.4.9" date="2026-12-01">
+  <description>
+    <p>Fixed:</p>
+    <ul>
+      <li>Prevent GNOME renderer windows from entering direct scanout and skip conflicting map and minimize animations. #107 by @nick-yaruta</li>
+      <li>Defer GNOME renderer window state updates to fix panels disappearing after login or screen unlock. #108</li>
+    </ul>
+  </description>
+</release>
 <release version="0.4.8" date="2026-11-26">
   <description>
     <p>Fixed:</p>
