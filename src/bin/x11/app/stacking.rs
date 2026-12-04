@@ -18,7 +18,7 @@
 //! otherwise.
 
 use super::App;
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use x11rb::cookie::Cookie;
 use x11rb::protocol::xproto::{
     AtomEnum, ClientMessageEvent, ConfigureWindowAux, ConnectionExt as _, EventMask,
@@ -140,8 +140,9 @@ pub struct Stacking {
     /// Foreign clients seen in `_NET_CLIENT_LIST_STACKING`, by window id.
     clients: HashMap<Window, ClientInfo>,
     /// Root children (frames, or the windows themselves when undecorated)
-    /// of the icon windows, as `QueryPointer` reports them.
-    pub icon_toplevels: HashSet<Window>,
+    /// of the icon windows, as `QueryPointer` reports them, mapped to the
+    /// icon window itself.
+    pub icon_toplevels: HashMap<Window, Window>,
     /// Root child of each client, looked up once per client.
     toplevels: HashMap<Window, Window>,
     /// Server time of the last stacking-related root property change;
@@ -286,7 +287,7 @@ impl App {
             };
             if let Some(toplevel) = toplevel {
                 self.stacking.toplevels.insert(window, toplevel);
-                self.stacking.icon_toplevels.insert(toplevel);
+                self.stacking.icon_toplevels.insert(toplevel, window);
             }
         }
 
