@@ -21,7 +21,7 @@ use waywallen_display::client::app::{
 use x11rb::connection::Connection as _;
 use x11rb::protocol::randr::{self, ConnectionExt as _};
 use x11rb::protocol::xproto::{
-    ChangeWindowAttributesAux, ConnectionExt as _, EventMask, Screen, Window,
+    ChangeWindowAttributesAux, ConnectionExt as _, EventMask, Mapping, Screen, Window,
 };
 use x11rb::protocol::Event;
 use x11rb::xcb_ffi::XCBConnection;
@@ -328,6 +328,11 @@ impl App {
                 self.stacking.dirty_at = Some(event.time);
             }
             Event::XinputRawMotion(_) => self.pointer.moved = true,
+            Event::XinputRawButtonPress(event) => self.handle_raw_button(event.detail, true),
+            Event::XinputRawButtonRelease(event) => self.handle_raw_button(event.detail, false),
+            Event::MappingNotify(event) if event.request == Mapping::POINTER => {
+                self.pointer.read_button_map(&self.conn);
+            }
             Event::MotionNotify(event) => self.handle_motion(&event),
             Event::ButtonPress(event) => self.handle_button(&event, true),
             Event::ButtonRelease(event) => self.handle_button(&event, false),
@@ -526,7 +531,7 @@ pub(super) fn run(socket: PathBuf, _name_prefix: String) -> Result<()> {
         &ChangeWindowAttributesAux::new().event_mask(EventMask::PROPERTY_CHANGE),
     )
     .context("select root PropertyNotify")?;
-    input::select_raw_motion(&conn, screen.root);
+    input::select_raw_events(&conn, screen.root);
     let server_drm = x11::server_drm_device(&conn, screen.root);
 
     let (watcher_sender, watcher_commands) =
@@ -547,6 +552,7 @@ pub(super) fn run(socket: PathBuf, _name_prefix: String) -> Result<()> {
         conn,
     };
 
+    app.pointer.read_button_map(&app.conn);
     let monitors = x11::query_monitors(&app.conn, &app.screen, &app.atoms)?;
     for monitor in monitors {
         app.add_monitor(monitor)?;
