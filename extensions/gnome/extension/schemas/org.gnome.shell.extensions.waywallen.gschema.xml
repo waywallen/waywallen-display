@@ -35,6 +35,14 @@
       <default>true</default>
       <summary>Apply window pause rules in overview</summary>
     </key>
+    <key name="overview-pause" type="b">
+      <default>false</default>
+      <summary>Treat the overview as a fullscreen window</summary>
+      <description>
+        Applies the daemon's fullscreen rule while the overview or app grid is
+        open, so the wallpaper does not compete with it for the GPU.
+      </description>
+    </key>
 
     <key name="overview-blur" type="b">
       <default>true</default>

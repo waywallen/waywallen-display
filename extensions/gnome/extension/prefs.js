@@ -69,6 +69,14 @@ export default class WaywallenPrefs extends ExtensionPreferences {
             Gio.SettingsBindFlags.DEFAULT);
         ovGroup.add(autopauseRow);
 
+        const overviewPauseRow = new Adw.SwitchRow({
+            title: _('Pause wallpaper in overview'),
+            subtitle: _('Apply the fullscreen rule while the overview or app grid is open.'),
+        });
+        settings.bind('overview-pause', overviewPauseRow, 'active',
+            Gio.SettingsBindFlags.DEFAULT);
+        ovGroup.add(overviewPauseRow);
+
         const blurRow = new Adw.SwitchRow({
             title: _('Blur overview background'),
             subtitle: _('Frosted-glass blur over the overview wallpaper.'),
