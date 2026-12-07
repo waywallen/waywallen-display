@@ -202,7 +202,7 @@ class LiveWallpaper extends St.Widget {
             // (see vfuncs) so we don't distort the overview workspace layout.
             x_expand: true,
             y_expand: true,
-            opacity: role === WallpaperRole.Desktop ? 255 : 0,
+            opacity: 0,
         });
         this._backgroundActor = backgroundActor;
         this._monitorIndex = backgroundActor.monitor;
@@ -233,9 +233,9 @@ class LiveWallpaper extends St.Widget {
         this._sourceActor = null;
         this._sourceDestroyId = 0;
         this._pollId = 0;
-        if (this._role === WallpaperRole.Desktop)
-            this.set_style('background-color: black;');
-        this._tryAttach();
+        // Replacing a background that already shows a live wallpaper: no fade,
+        // or the system wallpaper would flash.
+        this._tryAttach(false);
     }
 
     // Report no preferred size: the clone's natural (monitor) size would
@@ -294,7 +294,7 @@ class LiveWallpaper extends St.Widget {
             [x, y, x + work.width * sx, y + work.height * sy], radius);
     }
 
-    _tryAttach() {
+    _tryAttach(fade = true) {
         if (this._wwDestroyed || this._cloneActor)
             return;
         if (!this._rendererAvailable) {
@@ -324,18 +324,35 @@ class LiveWallpaper extends St.Widget {
                 this._applyPresentation();
             }
             this.opacity = 255;
-            this._cloneActor.ease({
-                opacity: 255,
-                duration: FADE_IN_MS,
-                mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-            });
-            // Black out the gsettings placeholder behind us (see _dimBackdrop).
-            this._dimBackdrop(true);
+            this._showClone(fade);
             // No redraw timer: Clutter.Clone repaints on the source's
             // queue-redraw, i.e. exactly when the renderer commits a buffer.
             return;
         }
         this._schedulePoll();
+    }
+
+    // Dim the placeholder only once covered, so it cross-fades instead of
+    // flashing black (see _dimBackdrop).
+    _showClone(fade) {
+        const clone = this._cloneActor;
+        const cover = () => {
+            if (this._wwDestroyed || this._cloneActor !== clone || !this._rendererAvailable)
+                return;
+            clone.opacity = 255;
+            this._dimBackdrop(true);
+        };
+        if (!fade) {
+            cover();
+            return;
+        }
+        clone.ease({
+            opacity: 255,
+            duration: FADE_IN_MS,
+            mode: Clutter.AnimationMode.EASE_OUT_QUAD,
+            // Not onComplete: hiding the desktop interrupts the transition.
+            onStopped: cover,
+        });
     }
 
     _schedulePoll() {
@@ -354,8 +371,8 @@ class LiveWallpaper extends St.Widget {
     // colored veil — most visible in the overview workspace preview, which
     // renders that content at brightness 0.5. While we are actively covering
     // the actor, pin the backdrop to black so any bleed reads as shadow.
-    // Non-desktop backgrounds restore their normal brightness when the source
-    // goes away; the desktop keeps the disconnected fallback black.
+    // Backgrounds restore their normal brightness when the source goes away,
+    // so the system wallpaper shows while no renderer is available.
     _dimBackdrop(dim) {
         try {
             const content = this._backgroundActor?.content;
@@ -413,13 +430,8 @@ class LiveWallpaper extends St.Widget {
         this._cloneActor?.remove_all_transitions();
         if (this._cloneActor)
             this._cloneActor.opacity = 0;
-        if (this._role === WallpaperRole.Desktop) {
-            this.opacity = 255;
-            this._dimBackdrop(true);
-        } else {
-            this.opacity = 0;
-            this._dimBackdrop(false);
-        }
+        this.opacity = 0;
+        this._dimBackdrop(false);
     }
 
     setRendererAvailable(available) {
@@ -434,12 +446,7 @@ class LiveWallpaper extends St.Widget {
         }
         if (this._cloneActor) {
             this.opacity = 255;
-            this._cloneActor.ease({
-                opacity: 255,
-                duration: FADE_IN_MS,
-                mode: Clutter.AnimationMode.EASE_OUT_QUAD,
-            });
-            this._dimBackdrop(true);
+            this._showClone(true);
             return;
         }
         this._tryAttach();

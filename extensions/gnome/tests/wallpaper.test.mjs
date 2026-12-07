@@ -36,7 +36,14 @@ class Actor {
     get_paint_volume() { return this.paintVolume ?? null; }
     get_resource_scale() { return this.resourceScale ?? 1; }
     set_style() {}
-    ease(props) { assert.ok(!this.disposed); this.opacity = props.opacity; }
+    ease(props) {
+        assert.ok(!this.disposed);
+        this.eases = (this.eases ?? 0) + 1;
+        const finished = !Actor.interruptEases;
+        if (finished)
+            this.opacity = props.opacity;
+        props.onStopped?.(finished);
+    }
     remove_all_transitions() { assert.ok(!this.disposed); }
     destroy() {
         assert.ok(!this.disposed, 'actor destroyed twice');
@@ -184,7 +191,8 @@ test('parent destruction unregisters wallpaper and preserves default child destr
 test('explicit destruction restores backdrop and disconnects background and polling', () => {
     const s = setup();
     const {actor, background, content} = s.wallpaper(null, false);
-    assert.equal(content.brightness, 0);
+    assert.equal(content.brightness, 0.5);
+    assert.equal(actor.opacity, 0);
     actor.setRendererAvailable(true);
     assert.equal(s.timers.size, 1);
     const pending = [...s.timers.values()][0];
@@ -248,6 +256,29 @@ test('overview reset restores the backdrop and reconnect dims it again', () => {
     assert.equal(actor._cloneActor.source, r.actor);
     assert.equal(content.brightness, 0);
     assert.equal(content.vignette, true);
+    background.destroy();
+});
+
+test('background replaced under a running renderer is covered without a fade', () => {
+    const s = setup();
+    const r = s.renderer();
+    const {actor, background, content} = s.wallpaper(r.launcher);
+    assert.equal(actor._cloneActor.opacity, 255);
+    assert.equal(actor._cloneActor.eases, undefined);
+    assert.equal(content.brightness, 0);
+    background.destroy();
+});
+
+test('interrupted fade still covers the backdrop', t => {
+    const s = setup();
+    const {actor, background, content} = s.wallpaper(null);
+    const r = s.renderer();
+    Actor.interruptEases = true;
+    t.after(() => { Actor.interruptEases = false; });
+    actor.setRendererLauncher(r.launcher);
+    assert.equal(actor._cloneActor.eases, 1);
+    assert.equal(actor._cloneActor.opacity, 255);
+    assert.equal(content.brightness, 0);
     background.destroy();
 });
 
