@@ -21,6 +21,36 @@ const WIN_FULLSCREEN    = 1 << 3;
 
 const DEBOUNCE_MS = 80;
 
+// Grow each window by this much so rounding between tiled windows under
+// fractional scaling does not count as a visible gap.
+const COVER_TOLERANCE = 1;
+
+// Whether the union of `rects` leaves no part of `area` visible.
+function isCovered(area, rects) {
+    let visible = [{x1: area.x, y1: area.y, x2: area.x + area.width, y2: area.y + area.height}];
+    for (const rect of rects) {
+        const x1 = rect.x - COVER_TOLERANCE;
+        const y1 = rect.y - COVER_TOLERANCE;
+        const x2 = rect.x + rect.width + COVER_TOLERANCE;
+        const y2 = rect.y + rect.height + COVER_TOLERANCE;
+        visible = visible.flatMap(v => {
+            if (x1 >= v.x2 || x2 <= v.x1 || y1 >= v.y2 || y2 <= v.y1)
+                return [v];
+            const top = Math.max(y1, v.y1);
+            const bottom = Math.min(y2, v.y2);
+            return [
+                {...v, y2: top},
+                {...v, y1: bottom},
+                {x1: v.x1, y1: top, x2: x1, y2: bottom},
+                {x1: x2, y1: top, x2: v.x2, y2: bottom},
+            ].filter(r => r.x1 < r.x2 && r.y1 < r.y2);
+        });
+        if (visible.length === 0)
+            return true;
+    }
+    return false;
+}
+
 export class WindowStateMonitor {
     constructor(settings) {
         this._settings = settings;
@@ -62,6 +92,7 @@ export class WindowStateMonitor {
         this._sigs.push([disp, disp.connect('notify::focus-window', queue)]);
         this._sigs.push([disp, disp.connect('window-entered-monitor', queue)]);
         this._sigs.push([disp, disp.connect('window-left-monitor', queue)]);
+        this._sigs.push([disp, disp.connect('workareas-changed', queue)]);
         this._sigs.push([Main.layoutManager, Main.layoutManager.connect('monitors-changed', () => {
             this._lastFlags.clear();
             this._queue();
@@ -132,9 +163,11 @@ export class WindowStateMonitor {
             this._windowSignals.delete(window);
         }
         const acc = new Map();  // monitor index -> flags
+        const rects = [];
         for (const w of windows) {
             if (!this._windowSignals.has(w)) {
-                const signals = ['notify::title', 'notify::wm-class', 'notify::gtk-application-id']
+                const signals = ['notify::title', 'notify::wm-class', 'notify::gtk-application-id',
+                    'position-changed', 'size-changed']
                     .map(signal => w.connect(signal, () => this._queue()));
                 this._windowSignals.set(w, signals);
             }
@@ -154,6 +187,7 @@ export class WindowStateMonitor {
             const applicationId = w.get_gtk_application_id?.() || w.get_wm_class?.() || '';
             const title = w.get_title?.() || '';
             if (config?.matches(applicationId, title)) continue;
+            rects.push(w.get_frame_rect());
             let fl = (acc.get(m) ?? 0) | WIN_NON_MINIMIZED;
             if (w.has_focus())
                 fl |= WIN_ACTIVE;
@@ -166,7 +200,12 @@ export class WindowStateMonitor {
 
         const n = global.display.get_n_monitors();
         for (let m = 0; m < n; m++) {
-            const fl = acc.get(m) ?? 0;
+            let fl = acc.get(m) ?? 0;
+            // Windows that hide the wallpaper together, such as two tiled
+            // halves, count as a maximized one.
+            if (!(fl & (WIN_MAXIMIZED | WIN_FULLSCREEN)) &&
+                isCovered(ws.get_work_area_for_monitor(m), rects))
+                fl |= WIN_NON_MINIMIZED | WIN_MAXIMIZED;
             if (this._lastFlags.get(m) === fl)
                 continue;
             this._lastFlags.set(m, fl);

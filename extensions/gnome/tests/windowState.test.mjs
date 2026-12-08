@@ -11,6 +11,7 @@ class Signals {
         this.handlers.set(id, {name, callback});
         return id;
     }
+    get_frame_rect() { return {x: 0, y: 0, width: 0, height: 0}; }
     connect_after(name, callback) { return this.connect(name, callback); }
     disconnect(id) { assert.ok(this.handlers.delete(id)); }
     emit(name) {
@@ -33,7 +34,13 @@ function setup() {
             get_monitor_geometry: index => geometries[index],
         }),
         workspace_manager: Object.assign(new Signals(), {
-            get_active_workspace: () => ({list_windows: () => windows}),
+            get_active_workspace: () => ({
+                list_windows: () => windows,
+                // 32 px top panel.
+                get_work_area_for_monitor: index => ({
+                    x: geometries[index].x, y: 32, width: 1920, height: 1048,
+                }),
+            }),
         }),
     };
     const Main = {overview: Object.assign(new Signals(), {visible: false}), layoutManager: new Signals()};
@@ -185,7 +192,7 @@ test('desktop visibility and overview exclusions preserve generations and metada
     s.Main.overview.visible = true;
     s.Main.overview.emit('showing');
     assert.deepEqual(s.flush(), []);
-    assert.equal(window.handlers.size, 3);
+    assert.equal(window.handlers.size, 5);
     applicationId = 'ignored';
     window.emit('notify::gtk-application-id');
     assert.deepEqual(s.flush(), ['W -1920 0 0 9']);
@@ -224,4 +231,79 @@ test('overview pause setting updates window state immediately', () => {
     assert.deepEqual(s.flush(), []);
     s.monitor.disable();
     assert.equal(s.settings.handlers.size, 0);
+});
+
+function tiled(x, y, width, height, extra = {}) {
+    const rect = {x, y, width, height};
+    return Object.assign(new Signals(), {
+        rect,
+        showing_on_its_workspace: () => true,
+        get_window_type: () => 0,
+        get_monitor: () => rect.x + rect.width / 2 < 0 ? 0 : 1,
+        has_focus: () => false,
+        is_maximized: () => false,
+        get_frame_rect: () => rect,
+        ...extra,
+    });
+}
+
+test('tiled windows that cover an output together count as maximized', () => {
+    const s = setup();
+    const left = tiled(0, 32, 960, 1048);
+    const right = tiled(960, 32, 960, 1048);
+    s.windows.push(left);
+    assert.deepEqual(s.flush(), ['W -1920 0 0', 'W 0 0 1']);
+    s.windows.push(right);
+    s.global.window_manager.emit('map');
+    assert.deepEqual(s.flush(), ['W 0 0 5']);
+
+    // Moving or resizing without any other event uncovers the wallpaper.
+    right.rect.x = 980;
+    right.emit('position-changed');
+    assert.deepEqual(s.flush(), ['W 0 0 1']);
+    left.rect.width = 980;
+    left.emit('size-changed');
+    assert.deepEqual(s.flush(), ['W 0 0 5']);
+    left.rect.height = 1000;
+    left.emit('size-changed');
+    assert.deepEqual(s.flush(), ['W 0 0 1']);
+    s.monitor.disable();
+    assert.equal(left.handlers.size, 0);
+});
+
+test('coverage handles rounding gaps, quarters, overlaps and other outputs', () => {
+    const cases = [
+        [[[0, 32, 959, 1048], [960, 32, 960, 1048]], 5],
+        [[[0, 32, 950, 1048], [960, 32, 960, 1048]], 1],
+        [[[0, 32, 960, 524], [960, 32, 960, 524], [0, 556, 960, 524], [960, 556, 960, 524]], 5],
+        [[[0, 32, 960, 524], [960, 32, 960, 524], [0, 556, 960, 524]], 1],
+        [[[0, 32, 1200, 1048], [700, 0, 1220, 1080]], 5],
+        [[[100, 100, 1720, 900], [0, 32, 1900, 1048]], 1],
+        // Spans from the left output; the right half of this one is covered.
+        [[[-400, 32, 1360, 1048], [960, 32, 960, 1048]], 5],
+    ];
+    for (const [rects, flags] of cases) {
+        const s = setup();
+        s.windows.push(...rects.map(rect => tiled(...rect)));
+        const lines = s.flush();
+        assert.equal(lines.at(-1), `W 0 0 ${flags}`, JSON.stringify(rects));
+        assert.match(lines[0], /^W -1920 0 [01]$/);
+        s.monitor.disable();
+    }
+});
+
+test('minimized and excluded windows do not cover an output', () => {
+    const s = setup();
+    let visible = true;
+    s.windows.push(
+        tiled(0, 32, 960, 1048, {showing_on_its_workspace: () => visible}),
+        tiled(960, 32, 960, 1048, {get_wm_class: () => 'ignored'}));
+    assert.equal(s.flush().at(-1), 'W 0 0 5');
+    visible = false;
+    s.global.window_manager.emit('minimize');
+    assert.deepEqual(s.flush(), ['W 0 0 1']);
+    visible = true;
+    s.monitor.applyConfig(s.geometries[1], {generation: 3, applicationIds: ['ignored'], titles: []});
+    assert.equal(s.flush().at(-1), 'W 0 0 1 3');
+    s.monitor.disable();
 });
