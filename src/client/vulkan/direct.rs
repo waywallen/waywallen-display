@@ -12,6 +12,10 @@ impl WsiPresenter {
         self.direct_binding.is_some()
     }
 
+    pub fn has_pending_direct_frame(&self) -> bool {
+        self.pending_direct_frame.is_some()
+    }
+
     pub fn install_direct_binding(
         &mut self,
         generation: u64,

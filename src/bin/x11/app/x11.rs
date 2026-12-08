@@ -13,7 +13,7 @@ use x11rb::protocol::dri3::ConnectionExt as _;
 use x11rb::protocol::randr::{self, ConnectionExt as _};
 use x11rb::protocol::xproto::{
     AtomEnum, ConfigureWindowAux, ConnectionExt as _, CreateWindowAux, EventMask, PropMode, Screen,
-    Window, WindowClass,
+    UnmapNotifyEvent, Window, WindowClass, UNMAP_NOTIFY_EVENT,
 };
 use x11rb::wrapper::ConnectionExt as _;
 use x11rb::xcb_ffi::XCBConnection;
@@ -313,9 +313,9 @@ fn parse_dev(dev: &str) -> Option<(u32, u32)> {
     Some((major.parse().ok()?, minor.parse().ok()?))
 }
 
-/// Creates the borderless, sticky, always-below desktop window for one
-/// monitor. Every hint is set before the window is mapped, because window
-/// managers read `_NET_WM_WINDOW_TYPE`/`_NET_WM_STATE` only at map time.
+/// Creates the borderless desktop window for one monitor. It stays
+/// unmapped until [`show_desktop_window`], so the desktop's own background
+/// remains visible while no wallpaper is being presented.
 pub fn create_desktop_window(
     conn: &XCBConnection,
     screen: &Screen,
@@ -383,25 +383,6 @@ pub fn create_desktop_window(
         AtomEnum::ATOM,
         &[atoms._NET_WM_WINDOW_TYPE_DESKTOP],
     )?;
-    conn.change_property32(
-        PropMode::REPLACE,
-        window,
-        atoms._NET_WM_STATE,
-        AtomEnum::ATOM,
-        &[
-            atoms._NET_WM_STATE_BELOW,
-            atoms._NET_WM_STATE_STICKY,
-            atoms._NET_WM_STATE_SKIP_TASKBAR,
-            atoms._NET_WM_STATE_SKIP_PAGER,
-        ],
-    )?;
-    conn.change_property32(
-        PropMode::REPLACE,
-        window,
-        atoms._NET_WM_DESKTOP,
-        AtomEnum::CARDINAL,
-        &[0xFFFF_FFFF],
-    )?;
     // _MOTIF_WM_HINTS: flags = MWM_HINTS_DECORATIONS, decorations = none.
     conn.change_property32(
         PropMode::REPLACE,
@@ -429,9 +410,55 @@ pub fn create_desktop_window(
     size_hints.min_size = Some((i32::from(monitor.width), i32::from(monitor.height)));
     size_hints.max_size = Some((i32::from(monitor.width), i32::from(monitor.height)));
     size_hints.set_normal_hints(conn, window)?;
-
-    conn.map_window(window).context("MapWindow")?;
     Ok(window)
+}
+
+/// Maps a desktop window as sticky and always below. The window manager
+/// reads `_NET_WM_STATE`/`_NET_WM_DESKTOP` only at map time and drops them
+/// on withdrawal, so they are set again before every map.
+pub fn show_desktop_window(conn: &XCBConnection, atoms: &Atoms, window: Window) -> Result<()> {
+    conn.change_property32(
+        PropMode::REPLACE,
+        window,
+        atoms._NET_WM_STATE,
+        AtomEnum::ATOM,
+        &[
+            atoms._NET_WM_STATE_BELOW,
+            atoms._NET_WM_STATE_STICKY,
+            atoms._NET_WM_STATE_SKIP_TASKBAR,
+            atoms._NET_WM_STATE_SKIP_PAGER,
+        ],
+    )?;
+    conn.change_property32(
+        PropMode::REPLACE,
+        window,
+        atoms._NET_WM_DESKTOP,
+        AtomEnum::CARDINAL,
+        &[0xFFFF_FFFF],
+    )?;
+    conn.map_window(window).context("MapWindow")?;
+    Ok(())
+}
+
+/// Withdraws a desktop window (ICCCM 4.1.4): unmaps it and tells the
+/// window manager with a synthetic UnmapNotify on the root.
+pub fn hide_desktop_window(conn: &XCBConnection, root: Window, window: Window) -> Result<()> {
+    conn.unmap_window(window).context("UnmapWindow")?;
+    let event = UnmapNotifyEvent {
+        response_type: UNMAP_NOTIFY_EVENT,
+        sequence: 0,
+        event: root,
+        window,
+        from_configure: false,
+    };
+    conn.send_event(
+        false,
+        root,
+        EventMask::SUBSTRUCTURE_REDIRECT | EventMask::SUBSTRUCTURE_NOTIFY,
+        event,
+    )
+    .context("send synthetic UnmapNotify")?;
+    Ok(())
 }
 
 /// Moves an existing desktop window onto a monitor's new geometry.
