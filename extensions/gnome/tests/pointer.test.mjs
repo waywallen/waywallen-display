@@ -27,11 +27,13 @@ function setup() {
     let timestamp = 0;
     let position = [-1800, 100];
     const stage = new Signals();
+    const cursorTracker = new Signals();
     const layoutManager = new Signals();
     const Main = {layoutManager, overview: {visible: false}};
     const GLib = {
         PRIORITY_DEFAULT: 0,
         SOURCE_CONTINUE: true,
+        SOURCE_REMOVE: false,
         timeout_add(_priority, _delay, callback) {
             const id = nextTimer++;
             timers.set(id, callback);
@@ -49,7 +51,10 @@ function setup() {
         .replace(/^import .*;\n/gm, '')
         .replace('export class PointerForwarder', 'class PointerForwarder');
     const Forwarder = vm.runInNewContext(`${forwarderSource}\nPointerForwarder`, {
-        Main, GLib, Clutter, global: {stage, get_pointer: () => position},
+        Main, GLib, Clutter, global: {
+            stage, get_pointer: () => position,
+            backend: {get_cursor_tracker: () => cursorTracker},
+        },
     });
 
     // Exercise the GJS renderer's actual input routing and motion methods
@@ -78,9 +83,17 @@ function setup() {
     forwarder.enable();
     forwarder.setLauncher(launcher);
     return {
-        forwarder, launcher, renderers, writes, lines, timers, stage, Main,
-        move(x, y) { position = [x, y]; },
-        tick() { for (const callback of timers.values()) assert.equal(callback(), true); },
+        forwarder, launcher, renderers, writes, lines, timers, stage, cursorTracker, Main,
+        move(x, y) {
+            position = [x, y];
+            cursorTracker.emit('position-invalidated');
+        },
+        tick() {
+            for (const [id, callback] of [...timers]) {
+                if (!callback())
+                    timers.delete(id);
+            }
+        },
     };
 }
 
@@ -137,5 +150,44 @@ test('overview still tracks output crossings and disable cleans up polling', () 
     s.forwarder.disable();
     assert.equal(s.timers.size, 0);
     assert.equal(s.stage.handlers.size, 0);
+    assert.equal(s.cursorTracker.handlers.size, 0);
     assert.equal(s.Main.layoutManager.handlers.size, 0);
+});
+
+test('the pointer is only sampled while it moves', () => {
+    const s = setup();
+    assert.equal(s.timers.size, 0, 'a stationary pointer needs no timer');
+
+    // The first move is forwarded at once; later ones wait for the timer.
+    s.move(10, 10);
+    assert.equal(s.lines.length, 2);
+    for (let x = 11; x < 100; x++)
+        s.move(x, 10);
+    assert.equal(s.lines.length, 2);
+    assert.equal(s.timers.size, 1);
+    s.tick();
+    assert.equal(s.lines.length, 3);
+    assert.match(s.lines.at(-1), /^M 99 10 /);
+
+    s.tick();
+    assert.equal(s.timers.size, 0, 'sampling stops with the pointer');
+    s.move(200, 10);
+    assert.match(s.lines.at(-1), /^M 200 10 /);
+
+    // Disabling in the middle of a movement leaves nothing behind.
+    s.forwarder.disable();
+    assert.equal(s.timers.size, 0);
+    assert.equal(s.cursorTracker.handlers.size, 0);
+});
+
+test('sampling stops while no renderer is running', () => {
+    const s = setup();
+    s.launcher.running = false;
+    s.move(10, 10);
+    s.tick();
+    assert.equal(s.timers.size, 0);
+    s.launcher.running = true;
+    s.move(20, 10);
+    assert.match(s.lines.at(-1), /^M 20 10 /);
+    s.forwarder.disable();
 });
