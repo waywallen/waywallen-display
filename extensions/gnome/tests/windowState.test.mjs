@@ -63,7 +63,7 @@ function setup() {
         Main, GLib, global, Meta: {WindowType: {NORMAL: 0}}, Wallpaper: {APPLICATION_ID: 'wallpaper'},
     });
     const lines = [];
-    const settings = Object.assign(new Signals(), {get_boolean: () => settings.enabled, enabled: true});
+    const settings = Object.assign(new Signals(), {get_boolean: key => settings[key], 'overview-autopause': true, 'overview-pause': false});
     const monitor = new Monitor(settings);
     monitor.enable();
     monitor.setLauncher({running: true, writeStdin: line => lines.push(line.trim())});
@@ -154,6 +154,20 @@ for (const fullscreen of [false, true]) {
     });
 }
 
+test('overview-pause reports every output as fullscreen while the overview is open', () => {
+    const s = setup();
+    s.settings['overview-pause'] = true;
+    assert.deepEqual(s.flush(), ['W -1920 0 0', 'W 0 0 0']);
+    s.Main.overview.visible = true;
+    s.Main.overview.emit('showing');
+    assert.deepEqual(s.lines.splice(0), ['W -1920 0 9', 'W 0 0 9']);
+    s.Main.overview.visible = false;
+    s.Main.overview.emit('hidden');
+    assert.deepEqual(s.flush(), ['W -1920 0 0', 'W 0 0 0']);
+    s.monitor.disable();
+    assert.equal(s.settings.handlers.size, 0);
+});
+
 test('monitor layout changes resend unchanged window flags at the new geometry', () => {
     const s = setup();
     assert.deepEqual(s.flush(), ['W -1920 0 0', 'W 0 0 0']);
@@ -219,13 +233,13 @@ test('overview pause setting updates window state immediately', () => {
     s.Main.overview.visible = true;
     s.Main.overview.emit('showing');
     assert.deepEqual(s.flush(), []);
-    s.settings.enabled = false;
+    s.settings['overview-autopause'] = false;
     s.settings.emit('changed::overview-autopause');
     assert.deepEqual(s.flush(), ['W -1920 0 0']);
-    s.settings.enabled = true;
+    s.settings['overview-autopause'] = true;
     s.settings.emit('changed::overview-autopause');
     assert.deepEqual(s.flush(), ['W -1920 0 7']);
-    s.settings.enabled = false;
+    s.settings['overview-autopause'] = false;
     s.Main.overview.visible = false;
     s.Main.overview.emit('hidden');
     assert.deepEqual(s.flush(), []);
@@ -269,6 +283,20 @@ test('tiled windows that cover an output together count as maximized', () => {
     assert.deepEqual(s.flush(), ['W 0 0 1']);
     s.monitor.disable();
     assert.equal(left.handlers.size, 0);
+});
+
+test('opening the overview keeps the maximized state of covered outputs', () => {
+    const s = setup();
+    s.settings['overview-pause'] = true;
+    s.windows.push(tiled(0, 32, 960, 1048), tiled(960, 32, 960, 1048));
+    assert.deepEqual(s.flush(), ['W -1920 0 0', 'W 0 0 5']);
+    s.Main.overview.visible = true;
+    s.Main.overview.emit('showing');
+    assert.deepEqual(s.flush(), ['W -1920 0 9', 'W 0 0 13']);
+    s.Main.overview.visible = false;
+    s.Main.overview.emit('hidden');
+    assert.deepEqual(s.flush(), ['W -1920 0 0', 'W 0 0 5']);
+    s.monitor.disable();
 });
 
 test('coverage handles rounding gaps, quarters, overlaps and other outputs', () => {

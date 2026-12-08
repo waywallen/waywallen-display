@@ -100,7 +100,9 @@ export class WindowStateMonitor {
         this._sigs.push([wsm, wsm.connect('active-workspace-changed', queue)]);
         this._sigs.push([wsm, wsm.connect('showing-desktop-changed', queue)]);
         this._sigs.push([this._settings, this._settings.connect('changed::overview-autopause', queue)]);
-        this._sigs.push([overview, overview.connect('showing', queue)]);
+        this._sigs.push([this._settings, this._settings.connect('changed::overview-pause', queue)]);
+        // Not debounced: pause before the opening animation competes for the GPU.
+        this._sigs.push([overview, overview.connect('showing', () => this._recompute())]);
         this._sigs.push([overview, overview.connect('hidden', queue)]);
         this._queue();
     }
@@ -198,6 +200,12 @@ export class WindowStateMonitor {
             acc.set(m, fl);
         }
 
+        // The overview covers every monitor; report it like a fullscreen window
+        // so the daemon's fullscreen rule decides what to do.
+        const overviewFlags =
+            Main.overview.visible && this._settings.get_boolean('overview-pause')
+                ? WIN_NON_MINIMIZED | WIN_FULLSCREEN : 0;
+
         const n = global.display.get_n_monitors();
         for (let m = 0; m < n; m++) {
             let fl = acc.get(m) ?? 0;
@@ -206,6 +214,7 @@ export class WindowStateMonitor {
             if (!(fl & (WIN_MAXIMIZED | WIN_FULLSCREEN)) &&
                 isCovered(ws.get_work_area_for_monitor(m), rects))
                 fl |= WIN_NON_MINIMIZED | WIN_MAXIMIZED;
+            fl |= overviewFlags;
             if (this._lastFlags.get(m) === fl)
                 continue;
             this._lastFlags.set(m, fl);
