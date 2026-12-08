@@ -14,6 +14,10 @@ function isWaylandSession() {
     return !!GLib.getenv('WAYLAND_DISPLAY');
 }
 
+// Queued lines beyond which pointer input is dropped. Window state and
+// presentation lines are rare and always kept.
+const MAX_PENDING_LINES = 256;
+
 export class LaunchSubprocess {
     constructor(flags = Gio.SubprocessFlags.NONE) {
         this._isX11 = !isWaylandSession();
@@ -30,6 +34,8 @@ export class LaunchSubprocess {
         this.subprocess = null;
         this.running = false;
         this._controlHandler = null;
+        this._pendingLines = [];
+        this._writing = false;
     }
 
     setControlHandler(handler) {
@@ -66,6 +72,7 @@ export class LaunchSubprocess {
                 this._stdoutStream = null;
                 this._stderrStream = null;
                 this._stdinStream = null;
+                this._pendingLines = [];
                 this.cancellable = null;
             });
             this.running = true;
@@ -73,15 +80,39 @@ export class LaunchSubprocess {
         return this.subprocess;
     }
 
-    // Write one control line to the renderer's stdin. Best-effort:
-    // drops silently if the pipe is gone or busy.
+    // Queue one control line for the renderer's stdin. This runs on Shell's
+    // main thread, so it must never wait for the renderer to read.
     writeStdin(line) {
         if (!this._stdinStream)
             return;
-        try {
-            this._stdinStream.write_bytes(
-                new GLib.Bytes(new TextEncoder().encode(line)), null);
-        } catch (_e) { /* pipe full or closed; pointer events are droppable */ }
+        const pending = this._pendingLines;
+        if (line.startsWith('M ') && pending.at(-1)?.startsWith('M '))
+            pending.pop();
+        else if (pending.length >= MAX_PENDING_LINES && /^[MBA] /.test(line))
+            return;
+        pending.push(line);
+        this._flushStdin();
+    }
+
+    _flushStdin() {
+        if (this._writing || !this._stdinStream || this._pendingLines.length === 0)
+            return;
+        this._writing = true;
+        // One line per write stays below PIPE_BUF, so it is never split.
+        const bytes = new GLib.Bytes(new TextEncoder().encode(this._pendingLines.shift()));
+        this._stdinStream.write_bytes_async(bytes, GLib.PRIORITY_DEFAULT,
+            this.cancellable, (stream, res) => {
+                this._writing = false;
+                try {
+                    stream.write_bytes_finish(res);
+                } catch (_e) {
+                    // The renderer is gone or being stopped.
+                    this._stdinStream = null;
+                    this._pendingLines = [];
+                    return;
+                }
+                this._flushStdin();
+            });
     }
 
     set_cwd(cwd) {
