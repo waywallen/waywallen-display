@@ -127,7 +127,18 @@ export class GnomeShellOverride {
 
         this._setupOverviewBackdrop();
 
-        if (!Main.sessionMode.isLocked)
+        // Locking makes Shell cycle every extension enabled after a user-only
+        // one, so enable() can run while locked. Desktop backgrounds cannot be
+        // rebuilt then, and nothing else rebuilds them on unlock.
+        this._reloadPending = Main.sessionMode.isLocked;
+        this._sessionModeId = Main.sessionMode.connect('updated', () => {
+            if (!this._reloadPending || Main.sessionMode.isLocked)
+                return;
+            this._reloadPending = false;
+            // The lock screen is still animating out; leave its backgrounds alone.
+            this._reloadBackgrounds({lockScreen: false});
+        });
+        if (!this._reloadPending)
             this._reloadBackgrounds();
     }
 
@@ -156,6 +167,10 @@ export class GnomeShellOverride {
             try { this._settings?.disconnect(id); } catch (_e) {}
         }
         this._overviewSettingsIds = [];
+        if (this._sessionModeId) {
+            Main.sessionMode.disconnect(this._sessionModeId);
+            this._sessionModeId = 0;
+        }
         this._injection.clear();
         const actors = [...this._wallpaperActors];
         this._wallpaperActors.clear();
@@ -197,6 +212,10 @@ export class GnomeShellOverride {
             const reposition = () => {
                 try { this._repositionOverviewBackdrop(); } catch (_e) {}
             };
+            this._overviewGroupDestroy = this._overviewGroup.connect('destroy', () => {
+                this._overviewGroup = null;
+                this._teardownOverviewBackdrop();
+            });
             this._overviewChildAdded = this._overviewGroup.connect('child-added', reposition);
             this._overviewChildRemoved = this._overviewGroup.connect('child-removed', reposition);
         } catch (_e) {}
@@ -242,6 +261,8 @@ export class GnomeShellOverride {
         }
 
         const group = this._overviewGroup;
+        if (!group)
+            return;
 
         const actors = global.display.list_all_windows()
             .map(window => window.get_compositor_private())
@@ -272,6 +293,9 @@ export class GnomeShellOverride {
                 const blurController = new BlurController(
                     clone, 'waywallen-overview-blur');
                 this._applyOverviewBlur(blurController);
+                clone.connect('destroy', () => {
+                    this._overviewClones = this._overviewClones.filter(c => c.clone !== clone);
+                });
                 group.add_child(clone);
                 clone.ease({
                     opacity: 255, duration: 400,
@@ -305,7 +329,7 @@ export class GnomeShellOverride {
                 GLib.source_remove(this._overviewBackdropPoll);
                 this._overviewBackdropPoll = 0;
             }
-            for (const id of ['_overviewChildAdded', '_overviewChildRemoved']) {
+            for (const id of ['_overviewChildAdded', '_overviewChildRemoved', '_overviewGroupDestroy']) {
                 if (this[id]) {
                     try { this._overviewGroup?.disconnect(this[id]); } catch (_e) {}
                     this[id] = 0;
@@ -406,7 +430,7 @@ export class GnomeShellOverride {
         }
     }
 
-    _reloadBackgrounds() {
+    _reloadBackgrounds({lockScreen = true} = {}) {
         Main.layoutManager._updateBackgrounds()?.catch(e =>
             logError(e, '[waywallen] Failed to reload desktop backgrounds'));
         // BMS may create its own panel backgrounds before our deferred hook.
@@ -419,7 +443,7 @@ export class GnomeShellOverride {
                 console.warn(`[waywallen] Failed to reload Blur my Shell panel background: ${e}`);
             }
         }
-        if (Main.screenShield?._dialog?._updateBackgrounds)
+        if (lockScreen && Main.screenShield?._dialog?._updateBackgrounds)
             Main.screenShield._dialog._updateBackgrounds();
         try {
             Main.overview._overview._controls
