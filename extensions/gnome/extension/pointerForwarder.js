@@ -23,6 +23,8 @@ export class PointerForwarder {
     constructor() {
         this._launcher = null;
         this._capturedId = 0;
+        this._cursorTracker = null;
+        this._motionId = 0;
         this._pollId = 0;
         this._monitorsId = 0;
         this._lastPointer = null;
@@ -37,12 +39,11 @@ export class PointerForwarder {
     enable() {
         this._capturedId = global.stage.connect('captured-event',
             (_actor, event) => this._onEvent(event));
-        // Shell can sample the compositor's pointer even when client windows
-        // own input focus and their motion events bypass captured-event.
-        this._pollId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, POINTER_POLL_MS, () => {
-            this._syncPointer();
-            return GLib.SOURCE_CONTINUE;
-        });
+        // Client windows can own motion events that bypass captured-event, so
+        // follow the compositor's cursor instead.
+        this._cursorTracker = global.backend.get_cursor_tracker();
+        this._cursorTracker.track_position?.();  // X11 sessions, up to GNOME 49
+        this._watchMotion();
         this._monitorsId = Main.layoutManager.connect('monitors-changed', () => {
             this._lastPointer = null;
             this._syncPointer();
@@ -58,6 +59,9 @@ export class PointerForwarder {
             GLib.source_remove(this._pollId);
             this._pollId = 0;
         }
+        this._unwatchMotion();
+        this._cursorTracker?.untrack_position?.();
+        this._cursorTracker = null;
         if (this._monitorsId) {
             Main.layoutManager.disconnect(this._monitorsId);
             this._monitorsId = 0;
@@ -66,16 +70,43 @@ export class PointerForwarder {
         this._lastPointer = null;
     }
 
+    _watchMotion() {
+        this._motionId = this._cursorTracker.connect('position-invalidated',
+            () => this._startPolling());
+    }
+
+    _unwatchMotion() {
+        if (this._motionId)
+            this._cursorTracker.disconnect(this._motionId);
+        this._motionId = 0;
+    }
+
+    // The signal fires for every input event, up to 1000 times a second. Use
+    // it only to notice that motion started, then sample until it stops.
+    _startPolling() {
+        this._unwatchMotion();
+        this._syncPointer();
+        this._pollId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, POINTER_POLL_MS, () => {
+            if (this._syncPointer())
+                return GLib.SOURCE_CONTINUE;
+            this._pollId = 0;
+            this._watchMotion();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    // Returns whether the pointer moved since the last call.
     _syncPointer() {
         if (!this._launcher?.running)
-            return;
+            return false;
         const [gx, gy] = global.get_pointer();
         const x = gx | 0;
         const y = gy | 0;
         if (this._lastPointer?.[0] === x && this._lastPointer?.[1] === y)
-            return;
+            return false;
         this._lastPointer = [x, y];
         this._launcher.writeStdin(`M ${x} ${y} ${GLib.get_monotonic_time()}\n`);
+        return true;
     }
 
     _onEvent(event) {
