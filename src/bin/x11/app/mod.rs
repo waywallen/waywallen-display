@@ -26,8 +26,21 @@ use x11rb::protocol::xproto::{
 use x11rb::protocol::Event;
 use x11rb::xcb_ffi::XCBConnection;
 
+/// Map state of a desktop window. It is mapped only while it has a
+/// wallpaper to show, so the desktop's own background is not covered by
+/// an empty window.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Visibility {
+    Hidden,
+    /// MapWindow sent; frames wait for MapNotify, since a present to a
+    /// window the window manager has not mapped yet is lost.
+    Mapping,
+    Mapped,
+}
+
 struct OutputEntry {
     monitor: Monitor,
+    visibility: Visibility,
     binding: Option<Rc<OutputBinding>>,
     session: Option<DisplaySession>,
     reconnect_at: Instant,
@@ -114,6 +127,7 @@ impl App {
             window,
             OutputEntry {
                 monitor,
+                visibility: Visibility::Hidden,
                 binding: None,
                 session: None,
                 reconnect_at: Instant::now(),
@@ -304,6 +318,20 @@ impl App {
                     }
                 }
             }
+            Event::MapNotify(event) => {
+                if let Some(entry) = self.outputs.get_mut(&event.window) {
+                    entry.visibility = Visibility::Mapped;
+                    if let Some(binding) = entry.binding.as_ref() {
+                        binding.next_redraw.lock().unwrap().take();
+                        binding.pending_present.store(true, Ordering::SeqCst);
+                    }
+                }
+            }
+            Event::UnmapNotify(event) => {
+                if let Some(entry) = self.outputs.get_mut(&event.window) {
+                    entry.visibility = Visibility::Hidden;
+                }
+            }
             Event::Expose(event) if event.count == 0 => {
                 if let Some(binding) = self
                     .outputs
@@ -433,6 +461,50 @@ impl App {
         i32::try_from(if timeout.is_zero() { 0 } else { millis.max(1) }).unwrap_or(500)
     }
 
+    /// Maps the desktop window once a wallpaper frame is waiting for it.
+    /// Returns false while the frame has to wait for MapNotify.
+    fn ready_to_present(&mut self, window: Window, binding: &OutputBinding) -> bool {
+        let Some(entry) = self.outputs.get_mut(&window) else {
+            return false;
+        };
+        if entry.visibility == Visibility::Mapped
+            || !binding.presenter.lock().unwrap().has_pending_direct_frame()
+        {
+            return true;
+        }
+        if entry.visibility == Visibility::Hidden {
+            log::info!(
+                "monitor '{}': first frame, mapping desktop window 0x{window:x}",
+                entry.monitor.name
+            );
+            if let Err(error) = x11::show_desktop_window(&self.conn, &self.atoms, window) {
+                log::warn!("map desktop window 0x{window:x}: {error:#}");
+            }
+            entry.visibility = Visibility::Mapping;
+        }
+        binding.pending_present.store(false, Ordering::SeqCst);
+        binding.next_redraw.lock().unwrap().take();
+        false
+    }
+
+    /// Withdraws the desktop windows of outputs without a display session,
+    /// uncovering the desktop's own background until frames arrive again.
+    fn hide_idle_windows(&mut self) {
+        for (window, entry) in &mut self.outputs {
+            if entry.visibility == Visibility::Hidden || entry.session.is_some() {
+                continue;
+            }
+            log::info!(
+                "monitor '{}': no display session, unmapping desktop window 0x{window:x}",
+                entry.monitor.name
+            );
+            if let Err(error) = x11::hide_desktop_window(&self.conn, self.screen.root, *window) {
+                log::warn!("unmap desktop window 0x{window:x}: {error:#}");
+            }
+            entry.visibility = Visibility::Hidden;
+        }
+    }
+
     fn pump_presenters(&mut self) {
         let now = Instant::now();
         let pending = self
@@ -450,6 +522,9 @@ impl App {
             })
             .collect::<Vec<_>>();
         for (output_name, binding) in pending {
+            if !self.ready_to_present(output_name, &binding) {
+                continue;
+            }
             if let Err(error) = present_latest(&binding) {
                 binding.pending_present.store(false, Ordering::SeqCst);
                 binding.next_redraw.lock().unwrap().take();
@@ -585,6 +660,7 @@ pub(super) fn run(socket: PathBuf, _name_prefix: String) -> Result<()> {
         app.drain_x11_events()?;
         app.drain_watcher_commands();
         app.retire_finished_sessions();
+        app.hide_idle_windows();
         app.start_due_sessions();
         app.sync_stacking();
         app.forward_pointer_over_icons();
