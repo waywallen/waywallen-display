@@ -58,6 +58,14 @@ msgid "Use Waywallen pause settings for windows on the active workspace."
 msgstr ""
 
 #: extensions/gnome/extension/prefs.js:73
+msgid "Pause wallpaper in overview"
+msgstr ""
+
+#: extensions/gnome/extension/prefs.js:74
+msgid "Apply the fullscreen rule while the overview or app grid is open."
+msgstr ""
+
+#: extensions/gnome/extension/prefs.js:73
 msgid "Blur overview background"
 msgstr ""
 
