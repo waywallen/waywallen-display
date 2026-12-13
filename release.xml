@@ -1,3 +1,22 @@
+<release version="0.4.10" date="2026-12-13">
+  <description>
+    <p>Added:</p>
+    <ul>
+      <li>Apply the maximized-window pause rule when several windows cover a GNOME monitor's work area. Add an option to apply the fullscreen rule in the overview and app grid. #114 by @guilhermemcr1</li>
+    </ul>
+    <p>Changed:</p>
+    <ul>
+      <li>Stop polling the pointer in GNOME Shell when the mouse is idle. #115 by @guilhermemcr1</li>
+    </ul>
+    <p>Fixed:</p>
+    <ul>
+      <li>Keep the GNOME desktop background visible during login, unlock and logout, and show the system wallpaper when no renderer is available. #110 by @guilhermemcr1</li>
+      <li>Send input to renderers asynchronously to prevent an unresponsive renderer from freezing GNOME Shell. #113 by @guilhermemcr1</li>
+      <li>Forward clicks on empty areas of the X11 desktop to the wallpaper while keeping icon clicks with the file manager. #109 by @wehrwolfmann</li>
+      <li>Show the X11 wallpaper window only when the first frame is ready and hide it when playback ends to avoid a black desktop. #116 by @wehrwolfmann</li>
+    </ul>
+  </description>
+</release>
 <release version="0.4.9" date="2026-12-01">
   <description>
     <p>Fixed:</p>
