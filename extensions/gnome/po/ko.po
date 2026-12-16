@@ -1,0 +1,226 @@
+# Korean translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: waywallen-display 0.4.10\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: extensions/gnome/extension/prefs.js:23
+msgid "Display"
+msgstr "디스플레이"
+
+#: extensions/gnome/extension/prefs.js:27
+msgid "Display name"
+msgstr "디스플레이 이름"
+
+#: extensions/gnome/extension/prefs.js:35
+msgid "Instance id"
+msgstr "인스턴스 ID"
+
+#: extensions/gnome/extension/prefs.js:36
+msgid "(not generated yet)"
+msgstr "(아직 생성되지 않음)"
+
+#: extensions/gnome/extension/prefs.js:40
+msgid "Regenerate"
+msgstr "다시 생성"
+
+#: extensions/gnome/extension/prefs.js:52
+msgid "Overview"
+msgstr "개요"
+
+#: extensions/gnome/extension/prefs.js:56
+msgid "Show wallpaper behind overview"
+msgstr "개요 뒤에 배경화면 표시"
+
+#: extensions/gnome/extension/prefs.js:58
+msgid ""
+"Turn off to keep GNOME's solid frame around workspaces and the app grid."
+msgstr "끄면 작업 공간과 앱 그리드 주변에 GNOME 기본 단색 배경이 유지됩니다."
+
+#: extensions/gnome/extension/prefs.js:65
+msgid "Apply window pause rules in overview"
+msgstr "개요에서 창 일시 정지 규칙 적용"
+
+#: extensions/gnome/extension/prefs.js:66
+msgid "Use Waywallen pause settings for windows on the active workspace."
+msgstr "활성 작업 공간의 창에 Waywallen 일시 정지 설정을 사용합니다."
+
+#: extensions/gnome/extension/prefs.js:73
+msgid "Pause wallpaper in overview"
+msgstr "개요에서 배경화면 일시 정지"
+
+#: extensions/gnome/extension/prefs.js:74
+msgid "Apply the fullscreen rule while the overview or app grid is open."
+msgstr "개요 또는 앱 그리드가 열려 있는 동안 전체 화면 규칙을 적용합니다."
+
+#: extensions/gnome/extension/prefs.js:81
+msgid "Blur overview background"
+msgstr "개요 배경 흐리게"
+
+#: extensions/gnome/extension/prefs.js:82
+msgid "Frosted-glass blur over the overview wallpaper."
+msgstr "개요 배경화면에 젖빛 유리 효과를 적용합니다."
+
+#: extensions/gnome/extension/prefs.js:89
+msgid "Overview blur strength"
+msgstr "개요 흐림 강도"
+
+#: extensions/gnome/extension/prefs.js:90
+msgid "Blur radius in pixels (higher is blurrier)."
+msgstr "흐림 반경(픽셀, 클수록 더 흐려짐)."
+
+#: extensions/gnome/extension/prefs.js:108
+msgid "Round workspace preview corners"
+msgstr "작업 공간 미리 보기 모서리 둥글게"
+
+#: extensions/gnome/extension/prefs.js:109
+msgid ""
+"Clip the live wallpaper in workspace previews. Re-enable the extension to "
+"apply changes."
+msgstr "작업 공간 미리 보기의 라이브 배경화면을 잘라냅니다. 변경 사항을 적용하려면 확장 기능을 다시 활성화하세요."
+
+#: extensions/gnome/extension/prefs.js:120
+msgid "Pairs well with Blur my Shell"
+msgstr "Blur my Shell과 함께 쓰면 좋습니다"
+
+#: extensions/gnome/extension/prefs.js:121
+msgid ""
+"For the full frosted-glass look, install Blur my Shell — it also blurs the "
+"panel, dash and application windows, and coexists with this extension."
+msgstr "완전한 젖빛 유리 효과를 원하면 Blur my Shell을 설치하세요. 패널, 대시, 애플리케이션 창도 흐리게 하며 이 확장 기능과 함께 사용할 수 있습니다."
+
+#: extensions/gnome/extension/prefs.js:132
+msgid "Advanced"
+msgstr "고급"
+
+#: extensions/gnome/extension/prefs.js:136
+msgid "Show diagnostics overlay"
+msgstr "진단 오버레이 표시"
+
+#: extensions/gnome/extension/prefs.js:137
+msgid "Overlay resolution / fps / window-state on the wallpaper (dev only)."
+msgstr "배경화면 위에 해상도 / fps / 창 상태를 표시합니다(개발용)."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:7
+msgid "Stable per-display UUID"
+msgstr "디스플레이별 고정 UUID"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:8
+msgid ""
+"UUID v4 generated on first enable and persisted forever. Used as the per-"
+"display settings key on the daemon side; survives renames, GPU swaps, and DE "
+"restarts."
+msgstr "처음 활성화할 때 생성되어 영구 저장되는 UUID v4입니다. 데몬에서 디스플레이별 설정 키로 사용되며, 이름 변경, GPU 교체, 데스크톱 환경 재시작 후에도 유지됩니다."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:17
+msgid "Human-readable display name reported to the daemon"
+msgstr "데몬에 보고되는 사람이 읽을 수 있는 디스플레이 이름"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:22
+msgid "Overlay connection / resolution / window-state on the wallpaper"
+msgstr "배경화면 위에 연결 / 해상도 / 창 상태 표시"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:27
+msgid "Show the wallpaper behind the overview"
+msgstr "개요 뒤에 배경화면 표시"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:28
+msgid ""
+"Show the live wallpaper behind the overview and app grid. Disable this "
+"option to keep GNOME's original solid overview background."
+msgstr "개요와 앱 그리드 뒤에 라이브 배경화면을 표시합니다. 이 옵션을 끄면 GNOME 기본 단색 개요 배경이 유지됩니다."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:40
+msgid "Treat the overview as a fullscreen window"
+msgstr "개요를 전체 화면 창으로 취급"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:41
+msgid ""
+"Applies the daemon's fullscreen rule while the overview or app grid is open, "
+"so the wallpaper does not compete with it for the GPU."
+msgstr "개요 또는 앱 그리드가 열려 있는 동안 데몬의 전체 화면 규칙을 적용하여 배경화면이 GPU를 두고 경쟁하지 않게 합니다."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:49
+msgid "Blur the overview background"
+msgstr "개요 배경 흐리게"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:50
+msgid ""
+"Apply a gaussian blur to the overview background wallpaper, like Blur my "
+"Shell does for the static wallpaper. Pairs well with Blur my Shell (the two "
+"are z-ordered to coexist), but does not require it."
+msgstr "Blur my Shell이 정적 배경화면에 하듯이 개요 배경화면에 가우시안 흐림을 적용합니다. Blur my Shell과 함께 쓰기 좋지만(두 확장은 z 순서로 공존) 필수는 아닙니다."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:60
+msgid "Overview background blur radius"
+msgstr "개요 배경 흐림 반경"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:61
+msgid ""
+"Gaussian blur radius (in pixels) for the overview background. Higher is "
+"blurrier. 0 effectively disables the blur even when it is on."
+msgstr "개요 배경의 가우시안 흐림 반경(픽셀). 클수록 더 흐려집니다. 0이면 흐림을 켜도 사실상 꺼집니다."
+
+#: extensions/gnome/po/metadata.js:2
+msgid "Wallpaper plugin for the waywallen daemon."
+msgstr "waywallen 데몬용 배경화면 플러그인입니다."
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "active"
+msgstr "활성"
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "win"
+msgstr "창"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "full"
+msgstr "전체 화면"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "max"
+msgstr "최대화"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "none"
+msgstr "없음"
+
+#: extensions/gnome/renderer/renderer.js:202
+#, javascript-format
+msgid "mon %d  %s"
+msgstr "모니터 %d  %s"
+
+#: extensions/gnome/renderer/renderer.js:203
+#, javascript-format
+msgid "id %s"
+msgstr "ID %s"
+
+#: extensions/gnome/renderer/renderer.js:204
+#, javascript-format
+msgid "disp %dx%d scale=%s"
+msgstr "디스플레이 %dx%d 배율=%s"
+
+#: extensions/gnome/renderer/renderer.js:205
+#, javascript-format
+msgid "tex %dx%d fourcc=0x%s backend=%s"
+msgstr "텍스처 %dx%d FourCC=0x%s 백엔드=%s"
+
+#: extensions/gnome/renderer/renderer.js:207
+#, javascript-format
+msgid "fps %s  frames %d"
+msgstr "fps %s  프레임 %d"
+
+#: extensions/gnome/renderer/renderer.js:208
+#, javascript-format
+msgid "winstate 0x%s (%s)"
+msgstr "창 상태 0x%s (%s)"

@@ -1,0 +1,231 @@
+# Chinese (traditional) translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_wallpaper_org.waywallen.kde\n"
+"Report-Msgid-Bugs-To: https://github.com/waywallen/waywallen-display/issues\n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Chinese (traditional)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: extensions/kde/package/contents/ui/config.qml:35
+msgid "Failed to create QML component for PluginInfo.qml"
+msgstr "無法為 PluginInfo.qml 建立 QML 元件"
+
+#: extensions/kde/package/contents/ui/config.qml:70
+msgid "Display name:"
+msgstr "顯示器名稱："
+
+#: extensions/kde/package/contents/ui/config.qml:71
+msgid "Auto-generated per screen"
+msgstr "依螢幕自動產生"
+
+#: extensions/kde/package/contents/ui/config.qml:77
+msgid "Show diagnostics overlay"
+msgstr "顯示診斷疊加層"
+
+#: extensions/kde/package/contents/ui/config.qml:83
+msgid "Forward mouse events to wallpaper"
+msgstr "將滑鼠事件轉送給桌布"
+
+#: extensions/kde/package/contents/ui/config.qml:89
+msgid "Accent color from wallpaper"
+msgstr "從桌布擷取強調色"
+
+#: extensions/kde/package/contents/ui/config.qml:95
+msgid "Project:"
+msgstr "專案："
+
+#: extensions/kde/package/contents/ui/config.qml:102
+msgid "Version:"
+msgstr "版本："
+
+#: extensions/kde/package/contents/ui/config.qml:115
+msgid ""
+"After upgrading the plugin, restart plasmashell to pick up the new QML "
+"module:<br/><code>systemctl --user restart plasma-plasmashell.service</code>"
+msgstr "升級外掛程式後，請重新啟動 plasmashell 以載入新的 QML 模組：<br/><code>systemctl --user restart plasma-plasmashell.service</code>"
+
+#: extensions/kde/package/contents/ui/config.qml:125
+msgid ""
+"On X11 sessions (e.g. Steam Deck), plasmashell needs the EGL XCB backend to "
+"import the wallpaper's DMA-BUFs. Create <code>~/.config/systemd/user/plasma-"
+"plasmashell.service.d/override.conf</code> with:<br/><pre>[Service]\n"
+"Environment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>then run <code>systemctl --"
+"user daemon-reload</code> and restart plasmashell."
+msgstr "在 X11 工作階段（例如 Steam Deck）中，plasmashell 需要 EGL XCB 後端才能匯入桌布的 DMA-BUF。請建立 <code>~/.config/systemd/user/plasma-plasmashell.service.d/override.conf</code>，內容如下：<br/><pre>[Service]\nEnvironment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>然後執行 <code>systemctl --user daemon-reload</code> 並重新啟動 plasmashell。"
+
+#: extensions/kde/package/contents/ui/config.qml:142
+msgid ""
+"<b>Failed to load the display module.</b><br/>Please report at <a "
+"href=\"https://github.com/waywallen/waywallen-display/issues\">github.com/"
+"waywallen/waywallen-display/issues</a>"
+msgstr "<b>無法載入顯示模組。</b><br/>請在此回報：<a href=\"https://github.com/waywallen/waywallen-display/issues\">github.com/waywallen/waywallen-display/issues</a>"
+
+#: extensions/kde/package/contents/ui/main.qml:122
+msgid "waywallen-display module failed to load"
+msgstr "waywallen-display 模組載入失敗"
+
+#: extensions/kde/package/contents/ui/main.qml:129
+msgid "Install or update waywallen-display:"
+msgstr "請安裝或更新 waywallen-display："
+
+#: extensions/kde/package/contents/ui/main.qml:164
+msgid "name:"
+msgstr "名稱："
+
+#: extensions/kde/package/contents/ui/main.qml:165
+msgid "id:"
+msgstr "ID："
+
+#: extensions/kde/package/contents/ui/main.qml:166
+msgid "inst:"
+msgstr "實例："
+
+#: extensions/kde/package/contents/ui/main.qml:167
+msgid "screen:"
+msgstr "螢幕："
+
+#: extensions/kde/package/contents/ui/main.qml:168
+msgid "geom:"
+msgstr "幾何："
+
+#: extensions/kde/package/contents/ui/main.qml:170
+msgid "avail:"
+msgstr "可用："
+
+#: extensions/kde/package/contents/ui/main.qml:174
+msgid "orient:"
+msgstr "方向："
+
+#: extensions/kde/package/contents/ui/main.qml:175
+msgid "conn:"
+msgstr "連線："
+
+#: extensions/kde/package/contents/ui/main.qml:176
+msgid "stream:"
+msgstr "串流："
+
+#: extensions/kde/package/contents/ui/main.qml:177
+msgid "frames:"
+msgstr "影格數："
+
+#: extensions/kde/package/contents/ui/main.qml:178
+msgid "clear:"
+msgstr "清除："
+
+#: extensions/kde/package/contents/ui/main.qml:185
+msgid "windows:"
+msgstr "視窗："
+
+#: extensions/kde/package/contents/ui/main.qml:187
+msgid "reason:"
+msgstr "原因："
+
+#: extensions/kde/package/contents/ui/main.qml:189
+msgid "msg:"
+msgstr "訊息："
+
+#: extensions/kde/package/contents/ui/main.qml:208
+msgid "(untitled)"
+msgstr "（無標題）"
+
+#: extensions/kde/package/contents/ui/main.qml:218
+msgid "nonmin"
+msgstr "未最小化"
+
+#: extensions/kde/package/contents/ui/main.qml:219
+#: extensions/kde/package/contents/ui/main.qml:272
+msgid "active"
+msgstr "作用中"
+
+#: extensions/kde/package/contents/ui/main.qml:220
+msgid "max"
+msgstr "最大化"
+
+#: extensions/kde/package/contents/ui/main.qml:221
+msgid "full"
+msgstr "全螢幕"
+
+#: extensions/kde/package/contents/ui/main.qml:238
+msgid "version unsupported"
+msgstr "版本不受支援"
+
+#: extensions/kde/package/contents/ui/main.qml:239
+msgid "protocol mismatch"
+msgstr "協定不符"
+
+#: extensions/kde/package/contents/ui/main.qml:240
+msgid "daemon error"
+msgstr "背景服務錯誤"
+
+#: extensions/kde/package/contents/ui/main.qml:241
+msgid "handshake failed"
+msgstr "交握失敗"
+
+#: extensions/kde/package/contents/ui/main.qml:242
+msgid "socket io"
+msgstr "通訊端 I/O"
+
+#: extensions/kde/package/contents/ui/main.qml:243
+msgid "protocol error"
+msgstr "協定錯誤"
+
+#: extensions/kde/package/contents/ui/main.qml:244
+msgid "daemon gone"
+msgstr "背景服務已結束"
+
+#: extensions/kde/package/contents/ui/main.qml:246
+#: extensions/kde/package/contents/ui/main.qml:265
+#: extensions/kde/package/contents/ui/main.qml:274
+msgid "unknown"
+msgstr "未知"
+
+#: extensions/kde/package/contents/ui/main.qml:259
+msgid "disconnected"
+msgstr "已中斷連線"
+
+#: extensions/kde/package/contents/ui/main.qml:260
+msgid "connecting…"
+msgstr "正在連線…"
+
+#: extensions/kde/package/contents/ui/main.qml:261
+msgid "handshaking…"
+msgstr "正在交握…"
+
+#: extensions/kde/package/contents/ui/main.qml:262
+msgid "connected"
+msgstr "已連線"
+
+#: extensions/kde/package/contents/ui/main.qml:263
+msgid "error"
+msgstr "錯誤"
+
+#: extensions/kde/package/contents/ui/main.qml:271
+msgid "inactive"
+msgstr "未作用"
+
+#: extensions/kde/package/contents/ui/main.qml:279
+msgid "primary"
+msgstr "主螢幕"
+
+#: extensions/kde/package/contents/ui/main.qml:280
+msgid "portrait"
+msgstr "直向"
+
+#: extensions/kde/package/contents/ui/main.qml:281
+msgid "landscape"
+msgstr "橫向"
+
+#: extensions/kde/package/contents/ui/main.qml:282
+msgid "portrait (inv)"
+msgstr "直向（翻轉）"
+
+#: extensions/kde/package/contents/ui/main.qml:283
+msgid "landscape (inv)"
+msgstr "橫向（翻轉）"

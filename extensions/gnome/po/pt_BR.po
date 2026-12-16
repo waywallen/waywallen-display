@@ -1,0 +1,226 @@
+# Portuguese (Brazil) translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: waywallen-display 0.4.10\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: extensions/gnome/extension/prefs.js:23
+msgid "Display"
+msgstr "Tela"
+
+#: extensions/gnome/extension/prefs.js:27
+msgid "Display name"
+msgstr "Nome da tela"
+
+#: extensions/gnome/extension/prefs.js:35
+msgid "Instance id"
+msgstr "ID da instância"
+
+#: extensions/gnome/extension/prefs.js:36
+msgid "(not generated yet)"
+msgstr "(ainda não gerado)"
+
+#: extensions/gnome/extension/prefs.js:40
+msgid "Regenerate"
+msgstr "Gerar novamente"
+
+#: extensions/gnome/extension/prefs.js:52
+msgid "Overview"
+msgstr "Panorama"
+
+#: extensions/gnome/extension/prefs.js:56
+msgid "Show wallpaper behind overview"
+msgstr "Mostrar papel de parede atrás do panorama"
+
+#: extensions/gnome/extension/prefs.js:58
+msgid ""
+"Turn off to keep GNOME's solid frame around workspaces and the app grid."
+msgstr "Desative para manter a moldura sólida do GNOME em volta dos espaços de trabalho e da grade de aplicativos."
+
+#: extensions/gnome/extension/prefs.js:65
+msgid "Apply window pause rules in overview"
+msgstr "Aplicar regras de pausa de janelas no panorama"
+
+#: extensions/gnome/extension/prefs.js:66
+msgid "Use Waywallen pause settings for windows on the active workspace."
+msgstr "Usar as configurações de pausa do Waywallen para janelas no espaço de trabalho ativo."
+
+#: extensions/gnome/extension/prefs.js:73
+msgid "Pause wallpaper in overview"
+msgstr "Pausar papel de parede no panorama"
+
+#: extensions/gnome/extension/prefs.js:74
+msgid "Apply the fullscreen rule while the overview or app grid is open."
+msgstr "Aplicar a regra de tela cheia enquanto o panorama ou a grade de aplicativos estiver aberto."
+
+#: extensions/gnome/extension/prefs.js:81
+msgid "Blur overview background"
+msgstr "Desfocar fundo do panorama"
+
+#: extensions/gnome/extension/prefs.js:82
+msgid "Frosted-glass blur over the overview wallpaper."
+msgstr "Desfoque de vidro fosco sobre o papel de parede do panorama."
+
+#: extensions/gnome/extension/prefs.js:89
+msgid "Overview blur strength"
+msgstr "Intensidade do desfoque do panorama"
+
+#: extensions/gnome/extension/prefs.js:90
+msgid "Blur radius in pixels (higher is blurrier)."
+msgstr "Raio do desfoque em pixels (maior é mais desfocado)."
+
+#: extensions/gnome/extension/prefs.js:108
+msgid "Round workspace preview corners"
+msgstr "Arredondar cantos das prévias dos espaços de trabalho"
+
+#: extensions/gnome/extension/prefs.js:109
+msgid ""
+"Clip the live wallpaper in workspace previews. Re-enable the extension to "
+"apply changes."
+msgstr "Recortar o papel de parede animado nas prévias dos espaços de trabalho. Reative a extensão para aplicar as alterações."
+
+#: extensions/gnome/extension/prefs.js:120
+msgid "Pairs well with Blur my Shell"
+msgstr "Combina bem com o Blur my Shell"
+
+#: extensions/gnome/extension/prefs.js:121
+msgid ""
+"For the full frosted-glass look, install Blur my Shell — it also blurs the "
+"panel, dash and application windows, and coexists with this extension."
+msgstr "Para o visual completo de vidro fosco, instale o Blur my Shell — ele também desfoca o painel, o dash e as janelas de aplicativos, e convive com esta extensão."
+
+#: extensions/gnome/extension/prefs.js:132
+msgid "Advanced"
+msgstr "Avançado"
+
+#: extensions/gnome/extension/prefs.js:136
+msgid "Show diagnostics overlay"
+msgstr "Mostrar sobreposição de diagnóstico"
+
+#: extensions/gnome/extension/prefs.js:137
+msgid "Overlay resolution / fps / window-state on the wallpaper (dev only)."
+msgstr "Sobrepor resolução / fps / estado das janelas no papel de parede (somente desenvolvimento)."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:7
+msgid "Stable per-display UUID"
+msgstr "UUID fixo por tela"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:8
+msgid ""
+"UUID v4 generated on first enable and persisted forever. Used as the per-"
+"display settings key on the daemon side; survives renames, GPU swaps, and DE "
+"restarts."
+msgstr "UUID v4 gerado na primeira ativação e mantido para sempre. Usado pelo daemon como chave de configurações por tela; persiste após renomeações, trocas de GPU e reinícios do ambiente de desktop."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:17
+msgid "Human-readable display name reported to the daemon"
+msgstr "Nome legível da tela informado ao daemon"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:22
+msgid "Overlay connection / resolution / window-state on the wallpaper"
+msgstr "Sobrepor conexão / resolução / estado das janelas no papel de parede"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:27
+msgid "Show the wallpaper behind the overview"
+msgstr "Mostrar o papel de parede atrás do panorama"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:28
+msgid ""
+"Show the live wallpaper behind the overview and app grid. Disable this "
+"option to keep GNOME's original solid overview background."
+msgstr "Mostrar o papel de parede animado atrás do panorama e da grade de aplicativos. Desative esta opção para manter o fundo sólido original do GNOME."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:40
+msgid "Treat the overview as a fullscreen window"
+msgstr "Tratar o panorama como uma janela em tela cheia"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:41
+msgid ""
+"Applies the daemon's fullscreen rule while the overview or app grid is open, "
+"so the wallpaper does not compete with it for the GPU."
+msgstr "Aplica a regra de tela cheia do daemon enquanto o panorama ou a grade de aplicativos estiver aberto, para que o papel de parede não dispute a GPU com eles."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:49
+msgid "Blur the overview background"
+msgstr "Desfocar o fundo do panorama"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:50
+msgid ""
+"Apply a gaussian blur to the overview background wallpaper, like Blur my "
+"Shell does for the static wallpaper. Pairs well with Blur my Shell (the two "
+"are z-ordered to coexist), but does not require it."
+msgstr "Aplica um desfoque gaussiano ao papel de parede do panorama, como o Blur my Shell faz com o papel de parede estático. Combina bem com o Blur my Shell (os dois são ordenados em profundidade para conviver), mas não o exige."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:60
+msgid "Overview background blur radius"
+msgstr "Raio do desfoque do fundo do panorama"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:61
+msgid ""
+"Gaussian blur radius (in pixels) for the overview background. Higher is "
+"blurrier. 0 effectively disables the blur even when it is on."
+msgstr "Raio do desfoque gaussiano (em pixels) do fundo do panorama. Maior é mais desfocado. 0 desativa o desfoque na prática mesmo quando ligado."
+
+#: extensions/gnome/po/metadata.js:2
+msgid "Wallpaper plugin for the waywallen daemon."
+msgstr "Plugin de papel de parede para o daemon waywallen."
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "active"
+msgstr "ativo"
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "win"
+msgstr "janela"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "full"
+msgstr "tela cheia"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "max"
+msgstr "maximizada"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "none"
+msgstr "nenhum"
+
+#: extensions/gnome/renderer/renderer.js:202
+#, javascript-format
+msgid "mon %d  %s"
+msgstr "monitor %d  %s"
+
+#: extensions/gnome/renderer/renderer.js:203
+#, javascript-format
+msgid "id %s"
+msgstr "ID %s"
+
+#: extensions/gnome/renderer/renderer.js:204
+#, javascript-format
+msgid "disp %dx%d scale=%s"
+msgstr "tela %dx%d escala=%s"
+
+#: extensions/gnome/renderer/renderer.js:205
+#, javascript-format
+msgid "tex %dx%d fourcc=0x%s backend=%s"
+msgstr "textura %dx%d FourCC=0x%s backend=%s"
+
+#: extensions/gnome/renderer/renderer.js:207
+#, javascript-format
+msgid "fps %s  frames %d"
+msgstr "fps %s  quadros %d"
+
+#: extensions/gnome/renderer/renderer.js:208
+#, javascript-format
+msgid "winstate 0x%s (%s)"
+msgstr "estado janelas 0x%s (%s)"
