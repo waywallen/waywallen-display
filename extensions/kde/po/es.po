@@ -1,0 +1,232 @@
+# Spanish translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_wallpaper_org.waywallen.kde\n"
+"Report-Msgid-Bugs-To: https://github.com/waywallen/waywallen-display/issues\n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Spanish\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: extensions/kde/package/contents/ui/config.qml:35
+msgid "Failed to create QML component for PluginInfo.qml"
+msgstr "No se pudo crear el componente QML para PluginInfo.qml"
+
+#: extensions/kde/package/contents/ui/config.qml:70
+msgid "Display name:"
+msgstr "Nombre de la pantalla:"
+
+#: extensions/kde/package/contents/ui/config.qml:71
+msgid "Auto-generated per screen"
+msgstr "Generado automáticamente por pantalla"
+
+#: extensions/kde/package/contents/ui/config.qml:77
+msgid "Show diagnostics overlay"
+msgstr "Mostrar superposición de diagnóstico"
+
+#: extensions/kde/package/contents/ui/config.qml:83
+msgid "Forward mouse events to wallpaper"
+msgstr "Reenviar eventos del ratón al fondo"
+
+#: extensions/kde/package/contents/ui/config.qml:89
+msgid "Accent color from wallpaper"
+msgstr "Color de acento desde el fondo"
+
+#: extensions/kde/package/contents/ui/config.qml:95
+msgid "Project:"
+msgstr "Proyecto:"
+
+#: extensions/kde/package/contents/ui/config.qml:102
+msgid "Version:"
+msgstr "Versión:"
+
+#: extensions/kde/package/contents/ui/config.qml:115
+msgid ""
+"After upgrading the plugin, restart plasmashell to pick up the new QML "
+"module:<br/><code>systemctl --user restart plasma-plasmashell.service</code>"
+msgstr "Tras actualizar el complemento, reinicia plasmashell para cargar el nuevo módulo QML:<br/><code>systemctl --user restart plasma-plasmashell.service</code>"
+
+#: extensions/kde/package/contents/ui/config.qml:125
+msgid ""
+"On X11 sessions (e.g. Steam Deck), plasmashell needs the EGL XCB backend to "
+"import the wallpaper's DMA-BUFs. Create <code>~/.config/systemd/user/plasma-"
+"plasmashell.service.d/override.conf</code> with:<br/><pre>[Service]\n"
+"Environment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>then run <code>systemctl --"
+"user daemon-reload</code> and restart plasmashell."
+msgstr "En sesiones X11 (p. ej., Steam Deck), plasmashell necesita el backend EGL XCB para importar los DMA-BUF del fondo. Crea <code>~/.config/systemd/user/plasma-plasmashell.service.d/override.conf</code> con:<br/><pre>[Service]\nEnvironment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>luego ejecuta <code>systemctl --user daemon-reload</code> y reinicia plasmashell."
+
+#: extensions/kde/package/contents/ui/config.qml:142
+msgid ""
+"<b>Failed to load the display module.</b><br/>Please report at <a "
+"href=\"https://github.com/waywallen/waywallen-display/issues\">github.com/"
+"waywallen/waywallen-display/issues</a>"
+msgstr "<b>No se pudo cargar el módulo de pantalla.</b><br/>Infórmalo en <a href=\"https://github.com/waywallen/waywallen-display/issues\">github.com/waywallen/waywallen-display/issues</a>"
+
+#: extensions/kde/package/contents/ui/main.qml:122
+msgid "waywallen-display module failed to load"
+msgstr "No se pudo cargar el módulo waywallen-display"
+
+#: extensions/kde/package/contents/ui/main.qml:129
+msgid "Install or update waywallen-display:"
+msgstr "Instala o actualiza waywallen-display:"
+
+#: extensions/kde/package/contents/ui/main.qml:164
+msgid "name:"
+msgstr "nombre:"
+
+#: extensions/kde/package/contents/ui/main.qml:165
+msgid "id:"
+msgstr "ID:"
+
+#: extensions/kde/package/contents/ui/main.qml:166
+msgid "inst:"
+msgstr "instancia:"
+
+#: extensions/kde/package/contents/ui/main.qml:167
+msgid "screen:"
+msgstr "pantalla:"
+
+#: extensions/kde/package/contents/ui/main.qml:168
+msgid "geom:"
+msgstr "geom.:"
+
+#: extensions/kde/package/contents/ui/main.qml:170
+msgid "avail:"
+msgstr "disp.:"
+
+#: extensions/kde/package/contents/ui/main.qml:174
+msgid "orient:"
+msgstr "orient.:"
+
+#: extensions/kde/package/contents/ui/main.qml:175
+msgid "conn:"
+msgstr "conexión:"
+
+#: extensions/kde/package/contents/ui/main.qml:176
+msgid "stream:"
+msgstr "flujo:"
+
+#: extensions/kde/package/contents/ui/main.qml:177
+msgid "frames:"
+msgstr "fotogramas:"
+
+#: extensions/kde/package/contents/ui/main.qml:178
+msgid "clear:"
+msgstr "borrado:"
+
+#: extensions/kde/package/contents/ui/main.qml:185
+msgid "windows:"
+msgstr "ventanas:"
+
+#: extensions/kde/package/contents/ui/main.qml:187
+msgid "reason:"
+msgstr "motivo:"
+
+#: extensions/kde/package/contents/ui/main.qml:189
+msgid "msg:"
+msgstr "mensaje:"
+
+#: extensions/kde/package/contents/ui/main.qml:208
+msgid "(untitled)"
+msgstr "(sin título)"
+
+#: extensions/kde/package/contents/ui/main.qml:218
+msgid "nonmin"
+msgstr "no minimizada"
+
+#: extensions/kde/package/contents/ui/main.qml:219
+#: extensions/kde/package/contents/ui/main.qml:272
+msgid "active"
+msgstr "activo"
+
+#: extensions/kde/package/contents/ui/main.qml:220
+msgid "max"
+msgstr "maximizada"
+
+#: extensions/kde/package/contents/ui/main.qml:221
+msgid "full"
+msgstr "pantalla completa"
+
+#: extensions/kde/package/contents/ui/main.qml:238
+msgid "version unsupported"
+msgstr "versión no compatible"
+
+#: extensions/kde/package/contents/ui/main.qml:239
+msgid "protocol mismatch"
+msgstr "protocolo incompatible"
+
+#: extensions/kde/package/contents/ui/main.qml:240
+msgid "daemon error"
+msgstr "error del demonio"
+
+#: extensions/kde/package/contents/ui/main.qml:241
+msgid "handshake failed"
+msgstr "falló el handshake"
+
+#: extensions/kde/package/contents/ui/main.qml:242
+msgid "socket io"
+msgstr "E/S de socket"
+
+#: extensions/kde/package/contents/ui/main.qml:243
+msgid "protocol error"
+msgstr "error de protocolo"
+
+#: extensions/kde/package/contents/ui/main.qml:244
+msgid "daemon gone"
+msgstr "el demonio se cerró"
+
+#: extensions/kde/package/contents/ui/main.qml:246
+#: extensions/kde/package/contents/ui/main.qml:265
+#: extensions/kde/package/contents/ui/main.qml:274
+msgid "unknown"
+msgstr "desconocido"
+
+#: extensions/kde/package/contents/ui/main.qml:259
+msgid "disconnected"
+msgstr "desconectado"
+
+#: extensions/kde/package/contents/ui/main.qml:260
+msgid "connecting…"
+msgstr "conectando…"
+
+#: extensions/kde/package/contents/ui/main.qml:261
+msgid "handshaking…"
+msgstr "negociando…"
+
+#: extensions/kde/package/contents/ui/main.qml:262
+msgid "connected"
+msgstr "conectado"
+
+#: extensions/kde/package/contents/ui/main.qml:263
+msgid "error"
+msgstr "error"
+
+#: extensions/kde/package/contents/ui/main.qml:271
+msgid "inactive"
+msgstr "inactivo"
+
+#: extensions/kde/package/contents/ui/main.qml:279
+msgid "primary"
+msgstr "principal"
+
+#: extensions/kde/package/contents/ui/main.qml:280
+msgid "portrait"
+msgstr "vertical"
+
+#: extensions/kde/package/contents/ui/main.qml:281
+msgid "landscape"
+msgstr "horizontal"
+
+#: extensions/kde/package/contents/ui/main.qml:282
+msgid "portrait (inv)"
+msgstr "vertical (invertido)"
+
+#: extensions/kde/package/contents/ui/main.qml:283
+msgid "landscape (inv)"
+msgstr "horizontal (invertido)"

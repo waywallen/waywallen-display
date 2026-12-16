@@ -65,47 +65,47 @@ msgstr ""
 msgid "Apply the fullscreen rule while the overview or app grid is open."
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:73
+#: extensions/gnome/extension/prefs.js:81
 msgid "Blur overview background"
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:74
+#: extensions/gnome/extension/prefs.js:82
 msgid "Frosted-glass blur over the overview wallpaper."
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:81
+#: extensions/gnome/extension/prefs.js:89
 msgid "Overview blur strength"
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:82
+#: extensions/gnome/extension/prefs.js:90
 msgid "Blur radius in pixels (higher is blurrier)."
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:100
+#: extensions/gnome/extension/prefs.js:108
 msgid "Round workspace preview corners"
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:101
+#: extensions/gnome/extension/prefs.js:109
 msgid "Clip the live wallpaper in workspace previews. Re-enable the extension to apply changes."
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:112
+#: extensions/gnome/extension/prefs.js:120
 msgid "Pairs well with Blur my Shell"
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:113
+#: extensions/gnome/extension/prefs.js:121
 msgid "For the full frosted-glass look, install Blur my Shell — it also blurs the panel, dash and application windows, and coexists with this extension."
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:124
+#: extensions/gnome/extension/prefs.js:132
 msgid "Advanced"
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:128
+#: extensions/gnome/extension/prefs.js:136
 msgid "Show diagnostics overlay"
 msgstr ""
 
-#: extensions/gnome/extension/prefs.js:129
+#: extensions/gnome/extension/prefs.js:137
 msgid "Overlay resolution / fps / window-state on the wallpaper (dev only)."
 msgstr ""
 
@@ -133,19 +133,27 @@ msgstr ""
 msgid "Show the live wallpaper behind the overview and app grid. Disable this option to keep GNOME's original solid overview background."
 msgstr ""
 
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:40
+msgid "Treat the overview as a fullscreen window"
+msgstr ""
+
 #: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:41
+msgid "Applies the daemon's fullscreen rule while the overview or app grid is open, so the wallpaper does not compete with it for the GPU."
+msgstr ""
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:49
 msgid "Blur the overview background"
 msgstr ""
 
-#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:42
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:50
 msgid "Apply a gaussian blur to the overview background wallpaper, like Blur my Shell does for the static wallpaper. Pairs well with Blur my Shell (the two are z-ordered to coexist), but does not require it."
 msgstr ""
 
-#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:52
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:60
 msgid "Overview background blur radius"
 msgstr ""
 
-#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:53
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:61
 msgid "Gaussian blur radius (in pixels) for the overview background. Higher is blurrier. 0 effectively disables the blur even when it is on."
 msgstr ""
 

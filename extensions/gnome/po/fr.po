@@ -1,0 +1,226 @@
+# French translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: waywallen-display 0.4.10\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: extensions/gnome/extension/prefs.js:23
+msgid "Display"
+msgstr "Écran"
+
+#: extensions/gnome/extension/prefs.js:27
+msgid "Display name"
+msgstr "Nom de l’écran"
+
+#: extensions/gnome/extension/prefs.js:35
+msgid "Instance id"
+msgstr "ID d’instance"
+
+#: extensions/gnome/extension/prefs.js:36
+msgid "(not generated yet)"
+msgstr "(pas encore généré)"
+
+#: extensions/gnome/extension/prefs.js:40
+msgid "Regenerate"
+msgstr "Régénérer"
+
+#: extensions/gnome/extension/prefs.js:52
+msgid "Overview"
+msgstr "Vue d’ensemble"
+
+#: extensions/gnome/extension/prefs.js:56
+msgid "Show wallpaper behind overview"
+msgstr "Afficher le fond d’écran derrière la vue d’ensemble"
+
+#: extensions/gnome/extension/prefs.js:58
+msgid ""
+"Turn off to keep GNOME's solid frame around workspaces and the app grid."
+msgstr "Désactivez pour conserver le cadre uni de GNOME autour des espaces de travail et de la grille d’applications."
+
+#: extensions/gnome/extension/prefs.js:65
+msgid "Apply window pause rules in overview"
+msgstr "Appliquer les règles de pause des fenêtres dans la vue d’ensemble"
+
+#: extensions/gnome/extension/prefs.js:66
+msgid "Use Waywallen pause settings for windows on the active workspace."
+msgstr "Utiliser les réglages de pause de Waywallen pour les fenêtres de l’espace de travail actif."
+
+#: extensions/gnome/extension/prefs.js:73
+msgid "Pause wallpaper in overview"
+msgstr "Mettre en pause le fond d’écran dans la vue d’ensemble"
+
+#: extensions/gnome/extension/prefs.js:74
+msgid "Apply the fullscreen rule while the overview or app grid is open."
+msgstr "Appliquer la règle plein écran tant que la vue d’ensemble ou la grille d’applications est ouverte."
+
+#: extensions/gnome/extension/prefs.js:81
+msgid "Blur overview background"
+msgstr "Flouter l’arrière-plan de la vue d’ensemble"
+
+#: extensions/gnome/extension/prefs.js:82
+msgid "Frosted-glass blur over the overview wallpaper."
+msgstr "Flou effet verre dépoli sur le fond d’écran de la vue d’ensemble."
+
+#: extensions/gnome/extension/prefs.js:89
+msgid "Overview blur strength"
+msgstr "Intensité du flou de la vue d’ensemble"
+
+#: extensions/gnome/extension/prefs.js:90
+msgid "Blur radius in pixels (higher is blurrier)."
+msgstr "Rayon du flou en pixels (plus élevé = plus flou)."
+
+#: extensions/gnome/extension/prefs.js:108
+msgid "Round workspace preview corners"
+msgstr "Arrondir les coins des aperçus d’espaces de travail"
+
+#: extensions/gnome/extension/prefs.js:109
+msgid ""
+"Clip the live wallpaper in workspace previews. Re-enable the extension to "
+"apply changes."
+msgstr "Découper le fond d’écran animé dans les aperçus d’espaces de travail. Réactivez l’extension pour appliquer les modifications."
+
+#: extensions/gnome/extension/prefs.js:120
+msgid "Pairs well with Blur my Shell"
+msgstr "Se marie bien avec Blur my Shell"
+
+#: extensions/gnome/extension/prefs.js:121
+msgid ""
+"For the full frosted-glass look, install Blur my Shell — it also blurs the "
+"panel, dash and application windows, and coexists with this extension."
+msgstr "Pour un effet verre dépoli complet, installez Blur my Shell — il floute aussi la barre supérieure, le dash et les fenêtres d’applications, et cohabite avec cette extension."
+
+#: extensions/gnome/extension/prefs.js:132
+msgid "Advanced"
+msgstr "Avancé"
+
+#: extensions/gnome/extension/prefs.js:136
+msgid "Show diagnostics overlay"
+msgstr "Afficher la surcouche de diagnostic"
+
+#: extensions/gnome/extension/prefs.js:137
+msgid "Overlay resolution / fps / window-state on the wallpaper (dev only)."
+msgstr "Superposer résolution / fps / état des fenêtres sur le fond d’écran (développement uniquement)."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:7
+msgid "Stable per-display UUID"
+msgstr "UUID stable par écran"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:8
+msgid ""
+"UUID v4 generated on first enable and persisted forever. Used as the per-"
+"display settings key on the daemon side; survives renames, GPU swaps, and DE "
+"restarts."
+msgstr "UUID v4 générée à la première activation et conservée définitivement. Utilisée par le démon comme clé de réglages par écran ; résiste aux renommages, aux changements de GPU et aux redémarrages de l’environnement de bureau."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:17
+msgid "Human-readable display name reported to the daemon"
+msgstr "Nom d’écran lisible transmis au démon"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:22
+msgid "Overlay connection / resolution / window-state on the wallpaper"
+msgstr "Superposer connexion / résolution / état des fenêtres sur le fond d’écran"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:27
+msgid "Show the wallpaper behind the overview"
+msgstr "Afficher le fond d’écran derrière la vue d’ensemble"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:28
+msgid ""
+"Show the live wallpaper behind the overview and app grid. Disable this "
+"option to keep GNOME's original solid overview background."
+msgstr "Afficher le fond d’écran animé derrière la vue d’ensemble et la grille d’applications. Désactivez cette option pour conserver l’arrière-plan uni d’origine de GNOME."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:40
+msgid "Treat the overview as a fullscreen window"
+msgstr "Traiter la vue d’ensemble comme une fenêtre plein écran"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:41
+msgid ""
+"Applies the daemon's fullscreen rule while the overview or app grid is open, "
+"so the wallpaper does not compete with it for the GPU."
+msgstr "Applique la règle plein écran du démon tant que la vue d’ensemble ou la grille d’applications est ouverte, afin que le fond d’écran ne lui dispute pas le GPU."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:49
+msgid "Blur the overview background"
+msgstr "Flouter l’arrière-plan de la vue d’ensemble"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:50
+msgid ""
+"Apply a gaussian blur to the overview background wallpaper, like Blur my "
+"Shell does for the static wallpaper. Pairs well with Blur my Shell (the two "
+"are z-ordered to coexist), but does not require it."
+msgstr "Appliquer un flou gaussien au fond d’écran de la vue d’ensemble, comme Blur my Shell le fait pour le fond d’écran statique. Se marie bien avec Blur my Shell (les deux sont ordonnés en profondeur pour cohabiter), sans en dépendre."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:60
+msgid "Overview background blur radius"
+msgstr "Rayon du flou de l’arrière-plan de la vue d’ensemble"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:61
+msgid ""
+"Gaussian blur radius (in pixels) for the overview background. Higher is "
+"blurrier. 0 effectively disables the blur even when it is on."
+msgstr "Rayon du flou gaussien (en pixels) de l’arrière-plan de la vue d’ensemble. Plus élevé = plus flou. 0 désactive de fait le flou même s’il est activé."
+
+#: extensions/gnome/po/metadata.js:2
+msgid "Wallpaper plugin for the waywallen daemon."
+msgstr "Greffon de fond d’écran pour le démon waywallen."
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "active"
+msgstr "actif"
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "win"
+msgstr "fenêtre"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "full"
+msgstr "plein écran"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "max"
+msgstr "maximisé"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "none"
+msgstr "aucun"
+
+#: extensions/gnome/renderer/renderer.js:202
+#, javascript-format
+msgid "mon %d  %s"
+msgstr "écran %d  %s"
+
+#: extensions/gnome/renderer/renderer.js:203
+#, javascript-format
+msgid "id %s"
+msgstr "ID %s"
+
+#: extensions/gnome/renderer/renderer.js:204
+#, javascript-format
+msgid "disp %dx%d scale=%s"
+msgstr "affichage %dx%d échelle=%s"
+
+#: extensions/gnome/renderer/renderer.js:205
+#, javascript-format
+msgid "tex %dx%d fourcc=0x%s backend=%s"
+msgstr "texture %dx%d FourCC=0x%s backend=%s"
+
+#: extensions/gnome/renderer/renderer.js:207
+#, javascript-format
+msgid "fps %s  frames %d"
+msgstr "fps %s  images %d"
+
+#: extensions/gnome/renderer/renderer.js:208
+#, javascript-format
+msgid "winstate 0x%s (%s)"
+msgstr "état fenêtres 0x%s (%s)"

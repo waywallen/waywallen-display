@@ -1,0 +1,57 @@
+# Korean translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: waywallen-layer-shell\n"
+"Report-Msgid-Bugs-To: https://github.com/waywallen/waywallen-display/issues\n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/bin/layer_shell/app/mod.rs:449
+msgid "connect to WAYLAND_DISPLAY — are you running under a Wayland compositor?"
+msgstr "WAYLAND_DISPLAY 연결 — Wayland 컴포지터에서 실행 중인가요?"
+
+#: src/bin/layer_shell/app/mod.rs:579
+msgid "compositor does not expose wl_compositor"
+msgstr "컴포지터가 wl_compositor를 제공하지 않습니다"
+
+#: src/bin/layer_shell/app/mod.rs:584
+msgid "compositor does not expose zwlr_layer_shell_v1 — try a different compositor (Hyprland/Sway/KWin/new Mutter)"
+msgstr "컴포지터가 zwlr_layer_shell_v1을 제공하지 않습니다 — 다른 컴포지터를 사용해 보세요(Hyprland/Sway/KWin/최신 Mutter)"
+
+#: src/bin/layer_shell/app/mod.rs:588
+msgid "no wl_output available"
+msgstr "사용 가능한 wl_output이 없습니다"
+
+#: src/bin/layer_shell/main.rs:55
+msgid ""
+"usage: waywallen-layer-shell [--socket PATH] [--name STR] [--version]\n"
+"\n"
+"Environment:\n"
+"WAYWALLEN_SOCKET   fallback UDS path when --socket is omitted\n"
+"WAYLAND_DISPLAY    required — picks the compositor to attach to"
+msgstr ""
+"사용법: waywallen-layer-shell [--socket PATH] [--name STR] [--version]\n"
+"\n"
+"환경 변수:\n"
+"WAYWALLEN_SOCKET   --socket을 생략했을 때 사용할 대체 UDS 경로\n"
+"WAYLAND_DISPLAY    필수 — 연결할 컴포지터 선택"
+
+#: src/bin/layer_shell/main.rs:77
+msgid "--socket requires a value"
+msgstr "--socket에는 값이 필요합니다"
+
+#: src/bin/layer_shell/main.rs:83
+msgid "--name requires a value"
+msgstr "--name에는 값이 필요합니다"
+
+#: src/bin/layer_shell/main.rs:98
+msgid "unknown argument"
+msgstr "알 수 없는 인수"
