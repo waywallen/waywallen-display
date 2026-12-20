@@ -1,0 +1,226 @@
+# Turkish translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: waywallen-display 0.4.10\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: extensions/gnome/extension/prefs.js:23
+msgid "Display"
+msgstr "Ekran"
+
+#: extensions/gnome/extension/prefs.js:27
+msgid "Display name"
+msgstr "Ekran adı"
+
+#: extensions/gnome/extension/prefs.js:35
+msgid "Instance id"
+msgstr "Örnek kimliği"
+
+#: extensions/gnome/extension/prefs.js:36
+msgid "(not generated yet)"
+msgstr "(henüz oluşturulmadı)"
+
+#: extensions/gnome/extension/prefs.js:40
+msgid "Regenerate"
+msgstr "Yeniden oluştur"
+
+#: extensions/gnome/extension/prefs.js:52
+msgid "Overview"
+msgstr "Genel Bakış"
+
+#: extensions/gnome/extension/prefs.js:56
+msgid "Show wallpaper behind overview"
+msgstr "Genel bakışın arkasında duvar kâğıdını göster"
+
+#: extensions/gnome/extension/prefs.js:58
+msgid ""
+"Turn off to keep GNOME's solid frame around workspaces and the app grid."
+msgstr "GNOME'un çalışma alanları ve uygulama ızgarası çevresindeki düz çerçevesini korumak için kapatın."
+
+#: extensions/gnome/extension/prefs.js:65
+msgid "Apply window pause rules in overview"
+msgstr "Genel bakışta pencere duraklatma kurallarını uygula"
+
+#: extensions/gnome/extension/prefs.js:66
+msgid "Use Waywallen pause settings for windows on the active workspace."
+msgstr "Etkin çalışma alanındaki pencereler için Waywallen duraklatma ayarlarını kullan."
+
+#: extensions/gnome/extension/prefs.js:73
+msgid "Pause wallpaper in overview"
+msgstr "Genel bakışta duvar kâğıdını duraklat"
+
+#: extensions/gnome/extension/prefs.js:74
+msgid "Apply the fullscreen rule while the overview or app grid is open."
+msgstr "Genel bakış veya uygulama ızgarası açıkken tam ekran kuralını uygula."
+
+#: extensions/gnome/extension/prefs.js:81
+msgid "Blur overview background"
+msgstr "Genel bakış arka planını bulanıklaştır"
+
+#: extensions/gnome/extension/prefs.js:82
+msgid "Frosted-glass blur over the overview wallpaper."
+msgstr "Genel bakış duvar kâğıdı üzerinde buzlu cam bulanıklığı."
+
+#: extensions/gnome/extension/prefs.js:89
+msgid "Overview blur strength"
+msgstr "Genel bakış bulanıklık gücü"
+
+#: extensions/gnome/extension/prefs.js:90
+msgid "Blur radius in pixels (higher is blurrier)."
+msgstr "Piksel cinsinden bulanıklık yarıçapı (yüksek değer daha bulanık)."
+
+#: extensions/gnome/extension/prefs.js:108
+msgid "Round workspace preview corners"
+msgstr "Çalışma alanı önizleme köşelerini yuvarla"
+
+#: extensions/gnome/extension/prefs.js:109
+msgid ""
+"Clip the live wallpaper in workspace previews. Re-enable the extension to "
+"apply changes."
+msgstr "Çalışma alanı önizlemelerinde canlı duvar kâğıdını kırp. Değişiklikleri uygulamak için uzantıyı yeniden etkinleştirin."
+
+#: extensions/gnome/extension/prefs.js:120
+msgid "Pairs well with Blur my Shell"
+msgstr "Blur my Shell ile iyi uyum sağlar"
+
+#: extensions/gnome/extension/prefs.js:121
+msgid ""
+"For the full frosted-glass look, install Blur my Shell — it also blurs the "
+"panel, dash and application windows, and coexists with this extension."
+msgstr "Tam buzlu cam görünümü için Blur my Shell'i yükleyin — paneli, dash'i ve uygulama pencerelerini de bulanıklaştırır ve bu uzantıyla birlikte çalışır."
+
+#: extensions/gnome/extension/prefs.js:132
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+#: extensions/gnome/extension/prefs.js:136
+msgid "Show diagnostics overlay"
+msgstr "Tanılama katmanını göster"
+
+#: extensions/gnome/extension/prefs.js:137
+msgid "Overlay resolution / fps / window-state on the wallpaper (dev only)."
+msgstr "Duvar kâğıdının üzerinde çözünürlük / fps / pencere durumunu göster (yalnızca geliştirme)."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:7
+msgid "Stable per-display UUID"
+msgstr "Ekran başına sabit UUID"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:8
+msgid ""
+"UUID v4 generated on first enable and persisted forever. Used as the per-"
+"display settings key on the daemon side; survives renames, GPU swaps, and DE "
+"restarts."
+msgstr "İlk etkinleştirmede oluşturulan ve kalıcı olarak saklanan UUID v4. Arka plan hizmeti tarafında ekran başına ayar anahtarı olarak kullanılır; yeniden adlandırma, GPU değişimi ve masaüstü ortamı yeniden başlatmalarından etkilenmez."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:17
+msgid "Human-readable display name reported to the daemon"
+msgstr "Arka plan hizmetine bildirilen okunabilir ekran adı"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:22
+msgid "Overlay connection / resolution / window-state on the wallpaper"
+msgstr "Duvar kâğıdının üzerinde bağlantı / çözünürlük / pencere durumunu göster"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:27
+msgid "Show the wallpaper behind the overview"
+msgstr "Genel bakışın arkasında duvar kâğıdını göster"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:28
+msgid ""
+"Show the live wallpaper behind the overview and app grid. Disable this "
+"option to keep GNOME's original solid overview background."
+msgstr "Canlı duvar kâğıdını genel bakışın ve uygulama ızgarasının arkasında göster. GNOME'un özgün düz genel bakış arka planını korumak için bu seçeneği kapatın."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:40
+msgid "Treat the overview as a fullscreen window"
+msgstr "Genel bakışı tam ekran pencere olarak değerlendir"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:41
+msgid ""
+"Applies the daemon's fullscreen rule while the overview or app grid is open, "
+"so the wallpaper does not compete with it for the GPU."
+msgstr "Genel bakış veya uygulama ızgarası açıkken arka plan hizmetinin tam ekran kuralını uygular; böylece duvar kâğıdı GPU için onlarla yarışmaz."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:49
+msgid "Blur the overview background"
+msgstr "Genel bakış arka planını bulanıklaştır"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:50
+msgid ""
+"Apply a gaussian blur to the overview background wallpaper, like Blur my "
+"Shell does for the static wallpaper. Pairs well with Blur my Shell (the two "
+"are z-ordered to coexist), but does not require it."
+msgstr "Genel bakış arka plan duvar kâğıdına, Blur my Shell'in sabit duvar kâğıdına yaptığı gibi Gauss bulanıklığı uygula. Blur my Shell ile iyi uyum sağlar (ikisi katman sırasıyla birlikte çalışır) ama onu gerektirmez."
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:60
+msgid "Overview background blur radius"
+msgstr "Genel bakış arka planı bulanıklık yarıçapı"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:61
+msgid ""
+"Gaussian blur radius (in pixels) for the overview background. Higher is "
+"blurrier. 0 effectively disables the blur even when it is on."
+msgstr "Genel bakış arka planı için Gauss bulanıklık yarıçapı (piksel). Yüksek değer daha bulanıktır. 0, açık olsa bile bulanıklığı fiilen devre dışı bırakır."
+
+#: extensions/gnome/po/metadata.js:2
+msgid "Wallpaper plugin for the waywallen daemon."
+msgstr "waywallen arka plan hizmeti için duvar kâğıdı eklentisi."
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "active"
+msgstr "etkin"
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "win"
+msgstr "pencere"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "full"
+msgstr "tam ekran"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "max"
+msgstr "büyütülmüş"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "none"
+msgstr "yok"
+
+#: extensions/gnome/renderer/renderer.js:202
+#, javascript-format
+msgid "mon %d  %s"
+msgstr "monitör %d  %s"
+
+#: extensions/gnome/renderer/renderer.js:203
+#, javascript-format
+msgid "id %s"
+msgstr "ID %s"
+
+#: extensions/gnome/renderer/renderer.js:204
+#, javascript-format
+msgid "disp %dx%d scale=%s"
+msgstr "ekran %dx%d ölçek=%s"
+
+#: extensions/gnome/renderer/renderer.js:205
+#, javascript-format
+msgid "tex %dx%d fourcc=0x%s backend=%s"
+msgstr "doku %dx%d FourCC=0x%s arka uç=%s"
+
+#: extensions/gnome/renderer/renderer.js:207
+#, javascript-format
+msgid "fps %s  frames %d"
+msgstr "fps %s  kare %d"
+
+#: extensions/gnome/renderer/renderer.js:208
+#, javascript-format
+msgid "winstate 0x%s (%s)"
+msgstr "pencere durumu 0x%s (%s)"

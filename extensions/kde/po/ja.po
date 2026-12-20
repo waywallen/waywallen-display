@@ -1,0 +1,232 @@
+# Japanese translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_wallpaper_org.waywallen.kde\n"
+"Report-Msgid-Bugs-To: https://github.com/waywallen/waywallen-display/issues\n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: extensions/kde/package/contents/ui/config.qml:35
+msgid "Failed to create QML component for PluginInfo.qml"
+msgstr "PluginInfo.qml の QML コンポーネントを作成できませんでした"
+
+#: extensions/kde/package/contents/ui/config.qml:70
+msgid "Display name:"
+msgstr "ディスプレイ名:"
+
+#: extensions/kde/package/contents/ui/config.qml:71
+msgid "Auto-generated per screen"
+msgstr "画面ごとに自動生成"
+
+#: extensions/kde/package/contents/ui/config.qml:77
+msgid "Show diagnostics overlay"
+msgstr "診断オーバーレイを表示"
+
+#: extensions/kde/package/contents/ui/config.qml:83
+msgid "Forward mouse events to wallpaper"
+msgstr "マウスイベントを壁紙に転送"
+
+#: extensions/kde/package/contents/ui/config.qml:89
+msgid "Accent color from wallpaper"
+msgstr "壁紙からアクセントカラーを取得"
+
+#: extensions/kde/package/contents/ui/config.qml:95
+msgid "Project:"
+msgstr "プロジェクト:"
+
+#: extensions/kde/package/contents/ui/config.qml:102
+msgid "Version:"
+msgstr "バージョン:"
+
+#: extensions/kde/package/contents/ui/config.qml:115
+msgid ""
+"After upgrading the plugin, restart plasmashell to pick up the new QML "
+"module:<br/><code>systemctl --user restart plasma-plasmashell.service</code>"
+msgstr "プラグインを更新したら、新しい QML モジュールを読み込むために plasmashell を再起動してください:<br/><code>systemctl --user restart plasma-plasmashell.service</code>"
+
+#: extensions/kde/package/contents/ui/config.qml:125
+msgid ""
+"On X11 sessions (e.g. Steam Deck), plasmashell needs the EGL XCB backend to "
+"import the wallpaper's DMA-BUFs. Create <code>~/.config/systemd/user/plasma-"
+"plasmashell.service.d/override.conf</code> with:<br/><pre>[Service]\n"
+"Environment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>then run <code>systemctl --"
+"user daemon-reload</code> and restart plasmashell."
+msgstr "X11 セッション（Steam Deck など）では、壁紙の DMA-BUF を取り込むために plasmashell に EGL XCB バックエンドが必要です。次の内容で <code>~/.config/systemd/user/plasma-plasmashell.service.d/override.conf</code> を作成してください:<br/><pre>[Service]\nEnvironment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>その後 <code>systemctl --user daemon-reload</code> を実行し、plasmashell を再起動してください。"
+
+#: extensions/kde/package/contents/ui/config.qml:142
+msgid ""
+"<b>Failed to load the display module.</b><br/>Please report at <a "
+"href=\"https://github.com/waywallen/waywallen-display/issues\">github.com/"
+"waywallen/waywallen-display/issues</a>"
+msgstr "<b>ディスプレイモジュールを読み込めませんでした。</b><br/>こちらに報告してください: <a href=\"https://github.com/waywallen/waywallen-display/issues\">github.com/waywallen/waywallen-display/issues</a>"
+
+#: extensions/kde/package/contents/ui/main.qml:122
+msgid "waywallen-display module failed to load"
+msgstr "waywallen-display モジュールの読み込みに失敗しました"
+
+#: extensions/kde/package/contents/ui/main.qml:129
+msgid "Install or update waywallen-display:"
+msgstr "waywallen-display をインストールまたは更新してください:"
+
+#: extensions/kde/package/contents/ui/main.qml:164
+msgid "name:"
+msgstr "名前:"
+
+#: extensions/kde/package/contents/ui/main.qml:165
+msgid "id:"
+msgstr "ID:"
+
+#: extensions/kde/package/contents/ui/main.qml:166
+msgid "inst:"
+msgstr "インスタンス:"
+
+#: extensions/kde/package/contents/ui/main.qml:167
+msgid "screen:"
+msgstr "画面:"
+
+#: extensions/kde/package/contents/ui/main.qml:168
+msgid "geom:"
+msgstr "ジオメトリ:"
+
+#: extensions/kde/package/contents/ui/main.qml:170
+msgid "avail:"
+msgstr "利用可能:"
+
+#: extensions/kde/package/contents/ui/main.qml:174
+msgid "orient:"
+msgstr "向き:"
+
+#: extensions/kde/package/contents/ui/main.qml:175
+msgid "conn:"
+msgstr "接続:"
+
+#: extensions/kde/package/contents/ui/main.qml:176
+msgid "stream:"
+msgstr "ストリーム:"
+
+#: extensions/kde/package/contents/ui/main.qml:177
+msgid "frames:"
+msgstr "フレーム:"
+
+#: extensions/kde/package/contents/ui/main.qml:178
+msgid "clear:"
+msgstr "クリア:"
+
+#: extensions/kde/package/contents/ui/main.qml:185
+msgid "windows:"
+msgstr "ウィンドウ:"
+
+#: extensions/kde/package/contents/ui/main.qml:187
+msgid "reason:"
+msgstr "理由:"
+
+#: extensions/kde/package/contents/ui/main.qml:189
+msgid "msg:"
+msgstr "メッセージ:"
+
+#: extensions/kde/package/contents/ui/main.qml:208
+msgid "(untitled)"
+msgstr "（無題）"
+
+#: extensions/kde/package/contents/ui/main.qml:218
+msgid "nonmin"
+msgstr "非最小化"
+
+#: extensions/kde/package/contents/ui/main.qml:219
+#: extensions/kde/package/contents/ui/main.qml:272
+msgid "active"
+msgstr "アクティブ"
+
+#: extensions/kde/package/contents/ui/main.qml:220
+msgid "max"
+msgstr "最大化"
+
+#: extensions/kde/package/contents/ui/main.qml:221
+msgid "full"
+msgstr "全画面"
+
+#: extensions/kde/package/contents/ui/main.qml:238
+msgid "version unsupported"
+msgstr "サポートされていないバージョン"
+
+#: extensions/kde/package/contents/ui/main.qml:239
+msgid "protocol mismatch"
+msgstr "プロトコルの不一致"
+
+#: extensions/kde/package/contents/ui/main.qml:240
+msgid "daemon error"
+msgstr "デーモンエラー"
+
+#: extensions/kde/package/contents/ui/main.qml:241
+msgid "handshake failed"
+msgstr "ハンドシェイク失敗"
+
+#: extensions/kde/package/contents/ui/main.qml:242
+msgid "socket io"
+msgstr "ソケット I/O"
+
+#: extensions/kde/package/contents/ui/main.qml:243
+msgid "protocol error"
+msgstr "プロトコルエラー"
+
+#: extensions/kde/package/contents/ui/main.qml:244
+msgid "daemon gone"
+msgstr "デーモンが終了"
+
+#: extensions/kde/package/contents/ui/main.qml:246
+#: extensions/kde/package/contents/ui/main.qml:265
+#: extensions/kde/package/contents/ui/main.qml:274
+msgid "unknown"
+msgstr "不明"
+
+#: extensions/kde/package/contents/ui/main.qml:259
+msgid "disconnected"
+msgstr "切断"
+
+#: extensions/kde/package/contents/ui/main.qml:260
+msgid "connecting…"
+msgstr "接続中…"
+
+#: extensions/kde/package/contents/ui/main.qml:261
+msgid "handshaking…"
+msgstr "ハンドシェイク中…"
+
+#: extensions/kde/package/contents/ui/main.qml:262
+msgid "connected"
+msgstr "接続済み"
+
+#: extensions/kde/package/contents/ui/main.qml:263
+msgid "error"
+msgstr "エラー"
+
+#: extensions/kde/package/contents/ui/main.qml:271
+msgid "inactive"
+msgstr "非アクティブ"
+
+#: extensions/kde/package/contents/ui/main.qml:279
+msgid "primary"
+msgstr "プライマリ"
+
+#: extensions/kde/package/contents/ui/main.qml:280
+msgid "portrait"
+msgstr "縦向き"
+
+#: extensions/kde/package/contents/ui/main.qml:281
+msgid "landscape"
+msgstr "横向き"
+
+#: extensions/kde/package/contents/ui/main.qml:282
+msgid "portrait (inv)"
+msgstr "縦向き（反転）"
+
+#: extensions/kde/package/contents/ui/main.qml:283
+msgid "landscape (inv)"
+msgstr "横向き（反転）"

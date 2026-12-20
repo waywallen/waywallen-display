@@ -1,0 +1,232 @@
+# Vietnamese translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: plasma_wallpaper_org.waywallen.kde\n"
+"Report-Msgid-Bugs-To: https://github.com/waywallen/waywallen-display/issues\n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: extensions/kde/package/contents/ui/config.qml:35
+msgid "Failed to create QML component for PluginInfo.qml"
+msgstr "Không thể tạo thành phần QML cho PluginInfo.qml"
+
+#: extensions/kde/package/contents/ui/config.qml:70
+msgid "Display name:"
+msgstr "Tên màn hình:"
+
+#: extensions/kde/package/contents/ui/config.qml:71
+msgid "Auto-generated per screen"
+msgstr "Tự động tạo cho từng màn hình"
+
+#: extensions/kde/package/contents/ui/config.qml:77
+msgid "Show diagnostics overlay"
+msgstr "Hiện lớp phủ chẩn đoán"
+
+#: extensions/kde/package/contents/ui/config.qml:83
+msgid "Forward mouse events to wallpaper"
+msgstr "Chuyển tiếp sự kiện chuột đến hình nền"
+
+#: extensions/kde/package/contents/ui/config.qml:89
+msgid "Accent color from wallpaper"
+msgstr "Màu nhấn từ hình nền"
+
+#: extensions/kde/package/contents/ui/config.qml:95
+msgid "Project:"
+msgstr "Dự án:"
+
+#: extensions/kde/package/contents/ui/config.qml:102
+msgid "Version:"
+msgstr "Phiên bản:"
+
+#: extensions/kde/package/contents/ui/config.qml:115
+msgid ""
+"After upgrading the plugin, restart plasmashell to pick up the new QML "
+"module:<br/><code>systemctl --user restart plasma-plasmashell.service</code>"
+msgstr "Sau khi nâng cấp phần bổ trợ, hãy khởi động lại plasmashell để nạp mô-đun QML mới:<br/><code>systemctl --user restart plasma-plasmashell.service</code>"
+
+#: extensions/kde/package/contents/ui/config.qml:125
+msgid ""
+"On X11 sessions (e.g. Steam Deck), plasmashell needs the EGL XCB backend to "
+"import the wallpaper's DMA-BUFs. Create <code>~/.config/systemd/user/plasma-"
+"plasmashell.service.d/override.conf</code> with:<br/><pre>[Service]\n"
+"Environment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>then run <code>systemctl --"
+"user daemon-reload</code> and restart plasmashell."
+msgstr "Trong phiên X11 (ví dụ Steam Deck), plasmashell cần backend EGL XCB để nhập DMA-BUF của hình nền. Hãy tạo <code>~/.config/systemd/user/plasma-plasmashell.service.d/override.conf</code> với nội dung:<br/><pre>[Service]\nEnvironment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>sau đó chạy <code>systemctl --user daemon-reload</code> và khởi động lại plasmashell."
+
+#: extensions/kde/package/contents/ui/config.qml:142
+msgid ""
+"<b>Failed to load the display module.</b><br/>Please report at <a "
+"href=\"https://github.com/waywallen/waywallen-display/issues\">github.com/"
+"waywallen/waywallen-display/issues</a>"
+msgstr "<b>Không thể nạp mô-đun hiển thị.</b><br/>Vui lòng báo lỗi tại <a href=\"https://github.com/waywallen/waywallen-display/issues\">github.com/waywallen/waywallen-display/issues</a>"
+
+#: extensions/kde/package/contents/ui/main.qml:122
+msgid "waywallen-display module failed to load"
+msgstr "Không thể nạp mô-đun waywallen-display"
+
+#: extensions/kde/package/contents/ui/main.qml:129
+msgid "Install or update waywallen-display:"
+msgstr "Cài đặt hoặc cập nhật waywallen-display:"
+
+#: extensions/kde/package/contents/ui/main.qml:164
+msgid "name:"
+msgstr "tên:"
+
+#: extensions/kde/package/contents/ui/main.qml:165
+msgid "id:"
+msgstr "ID:"
+
+#: extensions/kde/package/contents/ui/main.qml:166
+msgid "inst:"
+msgstr "phiên bản:"
+
+#: extensions/kde/package/contents/ui/main.qml:167
+msgid "screen:"
+msgstr "màn hình:"
+
+#: extensions/kde/package/contents/ui/main.qml:168
+msgid "geom:"
+msgstr "hình học:"
+
+#: extensions/kde/package/contents/ui/main.qml:170
+msgid "avail:"
+msgstr "khả dụng:"
+
+#: extensions/kde/package/contents/ui/main.qml:174
+msgid "orient:"
+msgstr "hướng:"
+
+#: extensions/kde/package/contents/ui/main.qml:175
+msgid "conn:"
+msgstr "kết nối:"
+
+#: extensions/kde/package/contents/ui/main.qml:176
+msgid "stream:"
+msgstr "luồng:"
+
+#: extensions/kde/package/contents/ui/main.qml:177
+msgid "frames:"
+msgstr "khung hình:"
+
+#: extensions/kde/package/contents/ui/main.qml:178
+msgid "clear:"
+msgstr "xóa:"
+
+#: extensions/kde/package/contents/ui/main.qml:185
+msgid "windows:"
+msgstr "cửa sổ:"
+
+#: extensions/kde/package/contents/ui/main.qml:187
+msgid "reason:"
+msgstr "lý do:"
+
+#: extensions/kde/package/contents/ui/main.qml:189
+msgid "msg:"
+msgstr "thông báo:"
+
+#: extensions/kde/package/contents/ui/main.qml:208
+msgid "(untitled)"
+msgstr "(không có tiêu đề)"
+
+#: extensions/kde/package/contents/ui/main.qml:218
+msgid "nonmin"
+msgstr "không thu nhỏ"
+
+#: extensions/kde/package/contents/ui/main.qml:219
+#: extensions/kde/package/contents/ui/main.qml:272
+msgid "active"
+msgstr "hoạt động"
+
+#: extensions/kde/package/contents/ui/main.qml:220
+msgid "max"
+msgstr "phóng to"
+
+#: extensions/kde/package/contents/ui/main.qml:221
+msgid "full"
+msgstr "toàn màn hình"
+
+#: extensions/kde/package/contents/ui/main.qml:238
+msgid "version unsupported"
+msgstr "phiên bản không được hỗ trợ"
+
+#: extensions/kde/package/contents/ui/main.qml:239
+msgid "protocol mismatch"
+msgstr "giao thức không khớp"
+
+#: extensions/kde/package/contents/ui/main.qml:240
+msgid "daemon error"
+msgstr "lỗi dịch vụ nền"
+
+#: extensions/kde/package/contents/ui/main.qml:241
+msgid "handshake failed"
+msgstr "bắt tay thất bại"
+
+#: extensions/kde/package/contents/ui/main.qml:242
+msgid "socket io"
+msgstr "I/O socket"
+
+#: extensions/kde/package/contents/ui/main.qml:243
+msgid "protocol error"
+msgstr "lỗi giao thức"
+
+#: extensions/kde/package/contents/ui/main.qml:244
+msgid "daemon gone"
+msgstr "dịch vụ nền đã thoát"
+
+#: extensions/kde/package/contents/ui/main.qml:246
+#: extensions/kde/package/contents/ui/main.qml:265
+#: extensions/kde/package/contents/ui/main.qml:274
+msgid "unknown"
+msgstr "không xác định"
+
+#: extensions/kde/package/contents/ui/main.qml:259
+msgid "disconnected"
+msgstr "đã ngắt kết nối"
+
+#: extensions/kde/package/contents/ui/main.qml:260
+msgid "connecting…"
+msgstr "đang kết nối…"
+
+#: extensions/kde/package/contents/ui/main.qml:261
+msgid "handshaking…"
+msgstr "đang bắt tay…"
+
+#: extensions/kde/package/contents/ui/main.qml:262
+msgid "connected"
+msgstr "đã kết nối"
+
+#: extensions/kde/package/contents/ui/main.qml:263
+msgid "error"
+msgstr "lỗi"
+
+#: extensions/kde/package/contents/ui/main.qml:271
+msgid "inactive"
+msgstr "không hoạt động"
+
+#: extensions/kde/package/contents/ui/main.qml:279
+msgid "primary"
+msgstr "chính"
+
+#: extensions/kde/package/contents/ui/main.qml:280
+msgid "portrait"
+msgstr "dọc"
+
+#: extensions/kde/package/contents/ui/main.qml:281
+msgid "landscape"
+msgstr "ngang"
+
+#: extensions/kde/package/contents/ui/main.qml:282
+msgid "portrait (inv)"
+msgstr "dọc (đảo ngược)"
+
+#: extensions/kde/package/contents/ui/main.qml:283
+msgid "landscape (inv)"
+msgstr "ngang (đảo ngược)"

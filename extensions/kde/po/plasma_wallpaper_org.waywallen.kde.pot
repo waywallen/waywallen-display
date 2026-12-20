@@ -17,211 +17,211 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extensions/kde/package/contents/ui/config.qml:25
+#: extensions/kde/package/contents/ui/config.qml:35
 msgid "Failed to create QML component for PluginInfo.qml"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:60
+#: extensions/kde/package/contents/ui/config.qml:70
 msgid "Display name:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:61
+#: extensions/kde/package/contents/ui/config.qml:71
 msgid "Auto-generated per screen"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:67
+#: extensions/kde/package/contents/ui/config.qml:77
 msgid "Show diagnostics overlay"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:73
+#: extensions/kde/package/contents/ui/config.qml:83
 msgid "Forward mouse events to wallpaper"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:79
+#: extensions/kde/package/contents/ui/config.qml:89
 msgid "Accent color from wallpaper"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:85
+#: extensions/kde/package/contents/ui/config.qml:95
 msgid "Project:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:92
+#: extensions/kde/package/contents/ui/config.qml:102
 msgid "Version:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:105
+#: extensions/kde/package/contents/ui/config.qml:115
 msgid "After upgrading the plugin, restart plasmashell to pick up the new QML module:<br/><code>systemctl --user restart plasma-plasmashell.service</code>"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:115
+#: extensions/kde/package/contents/ui/config.qml:125
 msgid ""
 "On X11 sessions (e.g. Steam Deck), plasmashell needs the EGL XCB backend to import the wallpaper's DMA-BUFs. Create <code>~/.config/systemd/user/plasma-plasmashell.service.d/override.conf</code> with:<br/><pre>[Service]\n"
 "Environment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>then run <code>systemctl --user daemon-reload</code> and restart plasmashell."
 msgstr ""
 
-#: extensions/kde/package/contents/ui/config.qml:132
+#: extensions/kde/package/contents/ui/config.qml:142
 msgid "<b>Failed to load the display module.</b><br/>Please report at <a href=\"https://github.com/waywallen/waywallen-display/issues\">github.com/waywallen/waywallen-display/issues</a>"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:125
+#: extensions/kde/package/contents/ui/main.qml:122
 msgid "waywallen-display module failed to load"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:132
+#: extensions/kde/package/contents/ui/main.qml:129
 msgid "Install or update waywallen-display:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:167
+#: extensions/kde/package/contents/ui/main.qml:164
 msgid "name:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:168
+#: extensions/kde/package/contents/ui/main.qml:165
 msgid "id:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:169
+#: extensions/kde/package/contents/ui/main.qml:166
 msgid "inst:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:170
+#: extensions/kde/package/contents/ui/main.qml:167
 msgid "screen:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:171
+#: extensions/kde/package/contents/ui/main.qml:168
 msgid "geom:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:173
+#: extensions/kde/package/contents/ui/main.qml:170
 msgid "avail:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:177
+#: extensions/kde/package/contents/ui/main.qml:174
 msgid "orient:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:178
+#: extensions/kde/package/contents/ui/main.qml:175
 msgid "conn:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:179
+#: extensions/kde/package/contents/ui/main.qml:176
 msgid "stream:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:180
+#: extensions/kde/package/contents/ui/main.qml:177
 msgid "frames:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:181
+#: extensions/kde/package/contents/ui/main.qml:178
 msgid "clear:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:188
+#: extensions/kde/package/contents/ui/main.qml:185
 msgid "windows:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:190
+#: extensions/kde/package/contents/ui/main.qml:187
 msgid "reason:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:192
+#: extensions/kde/package/contents/ui/main.qml:189
 msgid "msg:"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:211
+#: extensions/kde/package/contents/ui/main.qml:208
 msgid "(untitled)"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:221
+#: extensions/kde/package/contents/ui/main.qml:218
 msgid "nonmin"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:222
-#: extensions/kde/package/contents/ui/main.qml:275
+#: extensions/kde/package/contents/ui/main.qml:219
+#: extensions/kde/package/contents/ui/main.qml:272
 msgid "active"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:223
+#: extensions/kde/package/contents/ui/main.qml:220
 msgid "max"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:224
+#: extensions/kde/package/contents/ui/main.qml:221
 msgid "full"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:241
+#: extensions/kde/package/contents/ui/main.qml:238
 msgid "version unsupported"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:242
+#: extensions/kde/package/contents/ui/main.qml:239
 msgid "protocol mismatch"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:243
+#: extensions/kde/package/contents/ui/main.qml:240
 msgid "daemon error"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:244
+#: extensions/kde/package/contents/ui/main.qml:241
 msgid "handshake failed"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:245
+#: extensions/kde/package/contents/ui/main.qml:242
 msgid "socket io"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:246
+#: extensions/kde/package/contents/ui/main.qml:243
 msgid "protocol error"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:247
+#: extensions/kde/package/contents/ui/main.qml:244
 msgid "daemon gone"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:249
-#: extensions/kde/package/contents/ui/main.qml:268
-#: extensions/kde/package/contents/ui/main.qml:277
+#: extensions/kde/package/contents/ui/main.qml:246
+#: extensions/kde/package/contents/ui/main.qml:265
+#: extensions/kde/package/contents/ui/main.qml:274
 msgid "unknown"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:262
+#: extensions/kde/package/contents/ui/main.qml:259
 msgid "disconnected"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:263
+#: extensions/kde/package/contents/ui/main.qml:260
 msgid "connecting…"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:264
+#: extensions/kde/package/contents/ui/main.qml:261
 msgid "handshaking…"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:265
+#: extensions/kde/package/contents/ui/main.qml:262
 msgid "connected"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:266
+#: extensions/kde/package/contents/ui/main.qml:263
 msgid "error"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:274
+#: extensions/kde/package/contents/ui/main.qml:271
 msgid "inactive"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:282
+#: extensions/kde/package/contents/ui/main.qml:279
 msgid "primary"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:283
+#: extensions/kde/package/contents/ui/main.qml:280
 msgid "portrait"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:284
+#: extensions/kde/package/contents/ui/main.qml:281
 msgid "landscape"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:285
+#: extensions/kde/package/contents/ui/main.qml:282
 msgid "portrait (inv)"
 msgstr ""
 
-#: extensions/kde/package/contents/ui/main.qml:286
+#: extensions/kde/package/contents/ui/main.qml:283
 msgid "landscape (inv)"
 msgstr ""

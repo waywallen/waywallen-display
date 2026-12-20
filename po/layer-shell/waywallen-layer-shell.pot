@@ -17,7 +17,23 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/bin/layer_shell/main.rs:2190
+#: src/bin/layer_shell/app/mod.rs:449
+msgid "connect to WAYLAND_DISPLAY — are you running under a Wayland compositor?"
+msgstr ""
+
+#: src/bin/layer_shell/app/mod.rs:579
+msgid "compositor does not expose wl_compositor"
+msgstr ""
+
+#: src/bin/layer_shell/app/mod.rs:584
+msgid "compositor does not expose zwlr_layer_shell_v1 — try a different compositor (Hyprland/Sway/KWin/new Mutter)"
+msgstr ""
+
+#: src/bin/layer_shell/app/mod.rs:588
+msgid "no wl_output available"
+msgstr ""
+
+#: src/bin/layer_shell/main.rs:55
 msgid ""
 "usage: waywallen-layer-shell [--socket PATH] [--name STR] [--version]\n"
 "\n"
@@ -26,30 +42,14 @@ msgid ""
 "WAYLAND_DISPLAY    required — picks the compositor to attach to"
 msgstr ""
 
-#: src/bin/layer_shell/main.rs:2212
+#: src/bin/layer_shell/main.rs:77
 msgid "--socket requires a value"
 msgstr ""
 
-#: src/bin/layer_shell/main.rs:2218
+#: src/bin/layer_shell/main.rs:83
 msgid "--name requires a value"
 msgstr ""
 
-#: src/bin/layer_shell/main.rs:2233
+#: src/bin/layer_shell/main.rs:98
 msgid "unknown argument"
-msgstr ""
-
-#: src/bin/layer_shell/main.rs:2248
-msgid "connect to WAYLAND_DISPLAY — are you running under a Wayland compositor?"
-msgstr ""
-
-#: src/bin/layer_shell/main.rs:2349
-msgid "compositor does not expose wl_compositor"
-msgstr ""
-
-#: src/bin/layer_shell/main.rs:2354
-msgid "compositor does not expose zwlr_layer_shell_v1 — try a different compositor (Hyprland/Sway/KWin/new Mutter)"
-msgstr ""
-
-#: src/bin/layer_shell/main.rs:2358
-msgid "no wl_output available"
 msgstr ""

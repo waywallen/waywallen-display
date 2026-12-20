@@ -1,0 +1,226 @@
+# Japanese translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: waywallen-display 0.4.10\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: extensions/gnome/extension/prefs.js:23
+msgid "Display"
+msgstr "ディスプレイ"
+
+#: extensions/gnome/extension/prefs.js:27
+msgid "Display name"
+msgstr "ディスプレイ名"
+
+#: extensions/gnome/extension/prefs.js:35
+msgid "Instance id"
+msgstr "インスタンス ID"
+
+#: extensions/gnome/extension/prefs.js:36
+msgid "(not generated yet)"
+msgstr "（未生成）"
+
+#: extensions/gnome/extension/prefs.js:40
+msgid "Regenerate"
+msgstr "再生成"
+
+#: extensions/gnome/extension/prefs.js:52
+msgid "Overview"
+msgstr "アクティビティ画面"
+
+#: extensions/gnome/extension/prefs.js:56
+msgid "Show wallpaper behind overview"
+msgstr "アクティビティ画面の背後に壁紙を表示"
+
+#: extensions/gnome/extension/prefs.js:58
+msgid ""
+"Turn off to keep GNOME's solid frame around workspaces and the app grid."
+msgstr "オフにすると、ワークスペースとアプリグリッドの周囲に GNOME 標準の単色背景を残します。"
+
+#: extensions/gnome/extension/prefs.js:65
+msgid "Apply window pause rules in overview"
+msgstr "アクティビティ画面でウィンドウの一時停止ルールを適用"
+
+#: extensions/gnome/extension/prefs.js:66
+msgid "Use Waywallen pause settings for windows on the active workspace."
+msgstr "アクティブなワークスペースのウィンドウに Waywallen の一時停止設定を使用します。"
+
+#: extensions/gnome/extension/prefs.js:73
+msgid "Pause wallpaper in overview"
+msgstr "アクティビティ画面で壁紙を一時停止"
+
+#: extensions/gnome/extension/prefs.js:74
+msgid "Apply the fullscreen rule while the overview or app grid is open."
+msgstr "アクティビティ画面またはアプリグリッドを開いている間、全画面ルールを適用します。"
+
+#: extensions/gnome/extension/prefs.js:81
+msgid "Blur overview background"
+msgstr "アクティビティ画面の背景をぼかす"
+
+#: extensions/gnome/extension/prefs.js:82
+msgid "Frosted-glass blur over the overview wallpaper."
+msgstr "アクティビティ画面の壁紙にすりガラス風のぼかしをかけます。"
+
+#: extensions/gnome/extension/prefs.js:89
+msgid "Overview blur strength"
+msgstr "アクティビティ画面のぼかしの強さ"
+
+#: extensions/gnome/extension/prefs.js:90
+msgid "Blur radius in pixels (higher is blurrier)."
+msgstr "ぼかし半径（ピクセル、大きいほど強くぼけます）。"
+
+#: extensions/gnome/extension/prefs.js:108
+msgid "Round workspace preview corners"
+msgstr "ワークスペースプレビューの角を丸くする"
+
+#: extensions/gnome/extension/prefs.js:109
+msgid ""
+"Clip the live wallpaper in workspace previews. Re-enable the extension to "
+"apply changes."
+msgstr "ワークスペースプレビュー内のライブ壁紙を切り抜きます。変更を適用するには拡張機能を再度有効にしてください。"
+
+#: extensions/gnome/extension/prefs.js:120
+msgid "Pairs well with Blur my Shell"
+msgstr "Blur my Shell との併用がおすすめ"
+
+#: extensions/gnome/extension/prefs.js:121
+msgid ""
+"For the full frosted-glass look, install Blur my Shell — it also blurs the "
+"panel, dash and application windows, and coexists with this extension."
+msgstr "完全なすりガラス風の見た目にするには Blur my Shell をインストールしてください。パネル、Dash、アプリケーションウィンドウもぼかし、この拡張機能と共存できます。"
+
+#: extensions/gnome/extension/prefs.js:132
+msgid "Advanced"
+msgstr "詳細設定"
+
+#: extensions/gnome/extension/prefs.js:136
+msgid "Show diagnostics overlay"
+msgstr "診断オーバーレイを表示"
+
+#: extensions/gnome/extension/prefs.js:137
+msgid "Overlay resolution / fps / window-state on the wallpaper (dev only)."
+msgstr "壁紙上に解像度・fps・ウィンドウ状態を重ねて表示します（開発用）。"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:7
+msgid "Stable per-display UUID"
+msgstr "ディスプレイごとの固定 UUID"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:8
+msgid ""
+"UUID v4 generated on first enable and persisted forever. Used as the per-"
+"display settings key on the daemon side; survives renames, GPU swaps, and DE "
+"restarts."
+msgstr "初回有効化時に生成され、永続的に保存される UUID v4。デーモン側でディスプレイごとの設定キーとして使われ、名前の変更、GPU の交換、デスクトップ環境の再起動後も変わりません。"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:17
+msgid "Human-readable display name reported to the daemon"
+msgstr "デーモンに通知される、人が読めるディスプレイ名"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:22
+msgid "Overlay connection / resolution / window-state on the wallpaper"
+msgstr "壁紙上に接続・解像度・ウィンドウ状態を重ねて表示"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:27
+msgid "Show the wallpaper behind the overview"
+msgstr "アクティビティ画面の背後に壁紙を表示"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:28
+msgid ""
+"Show the live wallpaper behind the overview and app grid. Disable this "
+"option to keep GNOME's original solid overview background."
+msgstr "アクティビティ画面とアプリグリッドの背後にライブ壁紙を表示します。無効にすると GNOME 標準の単色背景のままになります。"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:40
+msgid "Treat the overview as a fullscreen window"
+msgstr "アクティビティ画面を全画面ウィンドウとして扱う"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:41
+msgid ""
+"Applies the daemon's fullscreen rule while the overview or app grid is open, "
+"so the wallpaper does not compete with it for the GPU."
+msgstr "アクティビティ画面またはアプリグリッドを開いている間、デーモンの全画面ルールを適用し、壁紙と GPU を奪い合わないようにします。"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:49
+msgid "Blur the overview background"
+msgstr "アクティビティ画面の背景をぼかす"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:50
+msgid ""
+"Apply a gaussian blur to the overview background wallpaper, like Blur my "
+"Shell does for the static wallpaper. Pairs well with Blur my Shell (the two "
+"are z-ordered to coexist), but does not require it."
+msgstr "Blur my Shell が静止画の壁紙に行うように、アクティビティ画面の背景壁紙にガウスぼかしをかけます。Blur my Shell と併用できます（重なり順で共存します）が、必須ではありません。"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:60
+msgid "Overview background blur radius"
+msgstr "アクティビティ画面の背景のぼかし半径"
+
+#: extensions/gnome/extension/schemas/org.gnome.shell.extensions.waywallen.gschema.xml:61
+msgid ""
+"Gaussian blur radius (in pixels) for the overview background. Higher is "
+"blurrier. 0 effectively disables the blur even when it is on."
+msgstr "アクティビティ画面の背景のガウスぼかし半径（ピクセル）。大きいほど強くぼけます。0 にするとオンでも実質的にぼかしは無効になります。"
+
+#: extensions/gnome/po/metadata.js:2
+msgid "Wallpaper plugin for the waywallen daemon."
+msgstr "waywallen デーモン用の壁紙プラグイン。"
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "active"
+msgstr "アクティブ"
+
+#: extensions/gnome/renderer/renderer.js:199
+msgid "win"
+msgstr "ウィンドウ"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "full"
+msgstr "全画面"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "max"
+msgstr "最大化"
+
+#: extensions/gnome/renderer/renderer.js:200
+msgid "none"
+msgstr "なし"
+
+#: extensions/gnome/renderer/renderer.js:202
+#, javascript-format
+msgid "mon %d  %s"
+msgstr "モニター %d  %s"
+
+#: extensions/gnome/renderer/renderer.js:203
+#, javascript-format
+msgid "id %s"
+msgstr "ID %s"
+
+#: extensions/gnome/renderer/renderer.js:204
+#, javascript-format
+msgid "disp %dx%d scale=%s"
+msgstr "表示 %dx%d 倍率=%s"
+
+#: extensions/gnome/renderer/renderer.js:205
+#, javascript-format
+msgid "tex %dx%d fourcc=0x%s backend=%s"
+msgstr "テクスチャ %dx%d FourCC=0x%s バックエンド=%s"
+
+#: extensions/gnome/renderer/renderer.js:207
+#, javascript-format
+msgid "fps %s  frames %d"
+msgstr "fps %s  フレーム %d"
+
+#: extensions/gnome/renderer/renderer.js:208
+#, javascript-format
+msgid "winstate 0x%s (%s)"
+msgstr "ウィンドウ状態 0x%s (%s)"

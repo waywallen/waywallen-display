@@ -1,0 +1,56 @@
+# Chinese (traditional) translation for waywallen-display.
+# This file is distributed under the same license as waywallen-display.
+msgid ""
+msgstr ""
+"Project-Id-Version: waywallen-layer-shell\n"
+"Report-Msgid-Bugs-To: https://github.com/waywallen/waywallen-display/issues\n"
+"POT-Creation-Date: 1970-01-01 00:00+0000\n"
+"PO-Revision-Date: 1970-01-01 00:00+0000\n"
+"Last-Translator: CatTimothy <dev@cattimothy.cc>\n"
+"Language-Team: Chinese (traditional)\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/bin/layer_shell/app/mod.rs:449
+msgid "connect to WAYLAND_DISPLAY — are you running under a Wayland compositor?"
+msgstr "連接 WAYLAND_DISPLAY 失敗 — 你是否在 Wayland 合成器下執行？"
+
+#: src/bin/layer_shell/app/mod.rs:579
+msgid "compositor does not expose wl_compositor"
+msgstr "合成器未提供 wl_compositor"
+
+#: src/bin/layer_shell/app/mod.rs:584
+msgid "compositor does not expose zwlr_layer_shell_v1 — try a different compositor (Hyprland/Sway/KWin/new Mutter)"
+msgstr "合成器未提供 zwlr_layer_shell_v1 — 請嘗試其他合成器（Hyprland/Sway/KWin/新版 Mutter）"
+
+#: src/bin/layer_shell/app/mod.rs:588
+msgid "no wl_output available"
+msgstr "沒有可用的 wl_output"
+
+#: src/bin/layer_shell/main.rs:55
+msgid ""
+"usage: waywallen-layer-shell [--socket PATH] [--name STR] [--version]\n"
+"\n"
+"Environment:\n"
+"WAYWALLEN_SOCKET   fallback UDS path when --socket is omitted\n"
+"WAYLAND_DISPLAY    required — picks the compositor to attach to"
+msgstr ""
+"用法: waywallen-layer-shell [--socket PATH] [--name STR] [--version]\n"
+"\n"
+"環境變數:\n"
+"WAYWALLEN_SOCKET   省略 --socket 時使用的備用 UDS 路徑\n"
+"WAYLAND_DISPLAY    必要 — 選擇要連接的合成器"
+
+#: src/bin/layer_shell/main.rs:77
+msgid "--socket requires a value"
+msgstr "--socket 需要一個值"
+
+#: src/bin/layer_shell/main.rs:83
+msgid "--name requires a value"
+msgstr "--name 需要一個值"
+
+#: src/bin/layer_shell/main.rs:98
+msgid "unknown argument"
+msgstr "未知的引數"
