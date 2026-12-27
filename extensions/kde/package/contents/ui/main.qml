@@ -20,6 +20,18 @@ WallpaperItem {
         color: "black"
     }
 
+    // Below surfaceLoader on purpose: WaywallenDisplay paints no scene graph
+    // nodes until a frame texture exists, so the fallback shows through without
+    // state-based visibility flicker and is covered once live frames render.
+    Loader {
+        id: fallbackLoader
+        anchors.fill: parent
+        active: root.configuration ? root.configuration.FallbackEnabled : false
+        sourceComponent: FallbackWallpaper {
+            source: root.configuration ? root.configuration.FallbackImage : ""
+        }
+    }
+
     property bool _initDone: false
     readonly property bool accentColorFromWallpaper: root.configuration
         ? root.configuration.AccentColorFromWallpaper
