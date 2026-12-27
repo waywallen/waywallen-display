@@ -6,11 +6,14 @@ import org.kde.kirigami as Kirigami
 ColumnLayout {
     id: root
 
-    spacing: Kirigami.Units.largeSpacing
+    spacing: 0
+
+    property bool advancedExpanded: false
 
     property var configDialog
     property var wallpaperConfiguration: typeof wallpaper !== "undefined" ? wallpaper.configuration : null
     property var parentLayout: typeof appearanceRoot !== "undefined" ? appearanceRoot.parentLayout : null
+    readonly property alias fallbackPicker: fallbackImagePicker
 
     property string cfg_DisplayName
     property string cfg_DisplayNameDefault
@@ -20,8 +23,16 @@ ColumnLayout {
     property bool   cfg_MouseForwardDefault
     property bool   cfg_AccentColorFromWallpaper
     property bool   cfg_AccentColorFromWallpaperDefault
+    property bool   cfg_FallbackEnabled
+    property bool   cfg_FallbackEnabledDefault
+    property string cfg_FallbackImage
+    property string cfg_FallbackImageDefault
 
     signal configurationChanged()
+
+    function saveConfig() {
+        root.fallbackPicker.commit();
+    }
 
     property string _probeError: ""
     property string _libVersion: ""
@@ -61,8 +72,11 @@ ColumnLayout {
     Component.onCompleted: root._probeModule()
 
     Kirigami.FormLayout {
+        id: formLayoutTop
+
         Layout.fillWidth: true
         Layout.alignment: Qt.AlignTop
+        Layout.bottomMargin: root.advancedExpanded ? Kirigami.Units.smallSpacing : Kirigami.Units.largeSpacing
         twinFormLayouts: root.parentLayout ? [root.parentLayout] : []
 
         QQC2.TextField {
@@ -72,6 +86,30 @@ ColumnLayout {
             text: cfg_DisplayName
             onTextChanged: cfg_DisplayName = text
         }
+
+        QQC2.CheckBox {
+            Kirigami.FormData.label: i18nd("plasma_wallpaper_org.waywallen.kde", "Show fallback wallpaper when disconnected")
+            checked: cfg_FallbackEnabled
+            onToggled: cfg_FallbackEnabled = checked
+        }
+
+        QQC2.ToolButton {
+            id: advancedToggle
+
+            Kirigami.FormData.label: i18nd("plasma_wallpaper_org.waywallen.kde", "Advanced settings")
+            icon.name: root.advancedExpanded ? "arrow-down-symbolic" : "arrow-right-symbolic"
+            onClicked: root.advancedExpanded = !root.advancedExpanded
+        }
+    }
+
+    Kirigami.FormLayout {
+        id: advancedFormLayout
+
+        Layout.fillWidth: true
+        Layout.alignment: Qt.AlignTop
+        Layout.bottomMargin: Kirigami.Units.largeSpacing
+        visible: root.advancedExpanded
+        twinFormLayouts: root.parentLayout ? [formLayoutTop, root.parentLayout] : [formLayoutTop]
 
         QQC2.CheckBox {
             Kirigami.FormData.label: i18nd("plasma_wallpaper_org.waywallen.kde", "Show diagnostics overlay")
@@ -105,10 +143,22 @@ ColumnLayout {
         }
     }
 
+    FallbackImagePicker {
+        id: fallbackImagePicker
+
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+        fallbackEnabled: cfg_FallbackEnabled
+        image: cfg_FallbackImage
+        defaultImage: cfg_FallbackImageDefault
+        onImageSelected: (imageUrl) => cfg_FallbackImage = imageUrl
+    }
+
     Kirigami.InlineMessage {
         Layout.fillWidth: true
         Layout.leftMargin: Kirigami.Units.largeSpacing
         Layout.rightMargin: Kirigami.Units.largeSpacing
+        Layout.topMargin: Kirigami.Units.largeSpacing
         visible: true
         type: Kirigami.MessageType.Information
         text: i18nd("plasma_wallpaper_org.waywallen.kde",
@@ -119,23 +169,18 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.leftMargin: Kirigami.Units.largeSpacing
         Layout.rightMargin: Kirigami.Units.largeSpacing
+        Layout.topMargin: Kirigami.Units.smallSpacing
         visible: Qt.platform.pluginName === "xcb"
         type: Kirigami.MessageType.Information
         text: i18nd("plasma_wallpaper_org.waywallen.kde",
                     "On X11 sessions (e.g. Steam Deck), plasmashell needs the EGL XCB backend to import the wallpaper's DMA-BUFs. Create <code>~/.config/systemd/user/plasma-plasmashell.service.d/override.conf</code> with:<br/><pre>[Service]\nEnvironment=QT_XCB_GL_INTEGRATION=xcb_egl</pre>then run <code>systemctl --user daemon-reload</code> and restart plasmashell.")
     }
 
-    // Spacer pushes the error block down and keeps the form anchored to
-    // the top regardless of how the surrounding config view sizes us.
-    Item {
-        Layout.fillHeight: true
-        Layout.fillWidth: true
-    }
-
     Kirigami.InlineMessage {
         Layout.fillWidth: true
         Layout.leftMargin: Kirigami.Units.largeSpacing
         Layout.rightMargin: Kirigami.Units.largeSpacing
+        Layout.topMargin: Kirigami.Units.smallSpacing
         visible: root._probeError.length > 0
         type: Kirigami.MessageType.Error
         text: i18nd("plasma_wallpaper_org.waywallen.kde",
@@ -147,6 +192,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.leftMargin: Kirigami.Units.largeSpacing
         Layout.rightMargin: Kirigami.Units.largeSpacing
+        Layout.topMargin: Kirigami.Units.smallSpacing
         Layout.bottomMargin: Kirigami.Units.largeSpacing
         visible: root._probeError.length > 0
         readOnly: true

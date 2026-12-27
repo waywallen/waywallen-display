@@ -1,2 +1,4 @@
 extensions/kde/package/contents/ui/config.qml
+extensions/kde/package/contents/ui/FallbackImagePicker.qml
+extensions/kde/package/contents/ui/FallbackThumbnailDelegate.qml
 extensions/kde/package/contents/ui/main.qml
