@@ -6,7 +6,7 @@ use super::effects::{
 };
 use super::{
     full_color_range, ActiveTransition, BlankState, Composition, DirectRelease, PresentResult,
-    WsiPresenter, BLUR_PUSH_CONSTANT_OFFSET, SWAPCHAIN_ACQUIRE_TIMEOUT_NS,
+    SwapchainUpdate, WsiPresenter, BLUR_PUSH_CONSTANT_OFFSET, SWAPCHAIN_ACQUIRE_TIMEOUT_NS,
 };
 use crate as sys;
 use anyhow::{anyhow, Context, Result};
@@ -41,11 +41,11 @@ impl WsiPresenter {
             self.destroy_current_blur_resources();
         }
         let mut swapchain_recreated = false;
-        if let Some(extent) = self.recreate_extent {
+        if let Some(extent) = self.swapchain_update.target(self.extent) {
             if !self.frames_idle()? {
                 return Ok(PresentResult::Pending);
             }
-            self.recreate_extent = None;
+            self.swapchain_update = SwapchainUpdate::default();
             self.recreate_swapchain(extent)?;
             swapchain_recreated = true;
         }
@@ -174,7 +174,7 @@ impl WsiPresenter {
         let (image_index, suboptimal) = match acquired {
             Ok(result) => result,
             Err(vk::Result::ERROR_OUT_OF_DATE_KHR) => {
-                self.recreate_extent = Some(self.extent);
+                self.swapchain_update.invalidated = true;
                 return Ok(PresentResult::Pending);
             }
             Err(vk::Result::TIMEOUT) | Err(vk::Result::NOT_READY) => {
@@ -717,12 +717,12 @@ impl WsiPresenter {
         let presented_to_compositor = match present {
             Ok(present_suboptimal) => {
                 if suboptimal || present_suboptimal {
-                    self.recreate_extent = Some(self.extent);
+                    self.swapchain_update.invalidated = true;
                 }
                 true
             }
             Err(vk::Result::ERROR_OUT_OF_DATE_KHR) => {
-                self.recreate_extent = Some(self.extent);
+                self.swapchain_update.invalidated = true;
                 false
             }
             Err(error) => {
@@ -761,7 +761,7 @@ impl WsiPresenter {
                 || cleanup_pending
                 || release_pending
                 || self.blank_state == BlankState::Pending
-                || self.recreate_extent.is_some()
+                || self.swapchain_update.target(self.extent).is_some()
                 || self.pending_direct_frame.is_some(),
         })
     }
