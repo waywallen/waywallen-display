@@ -308,6 +308,7 @@ pub fn present_latest(binding: &OutputBinding) -> Result<()> {
         destination: config.destination,
         transform: config.transform,
         clear: config.clear,
+        color_transform: config.color_transform,
     };
     let display = binding
         .display

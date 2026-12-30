@@ -19,6 +19,8 @@ const MAX_BLUR_MIP_LEVELS: u32 = 6;
 const BLUR_WEIGHT_COUNT: usize = MAX_BLUR_MIP_LEVELS as usize;
 const COMPOSITION_PUSH_CONSTANT_SIZE: u32 = std::mem::size_of::<CompositionPushConstants>() as u32;
 const BLUR_PUSH_CONSTANT_SIZE: u32 = 8 * 4;
+// The source and effect passes share the same fragment push constant range.
+const COLOR_PUSH_CONSTANT_OFFSET: u32 = COMPOSITION_PUSH_CONSTANT_SIZE;
 const BLUR_PUSH_CONSTANT_OFFSET: u32 = COMPOSITION_PUSH_CONSTANT_SIZE;
 const TRANSITION_PUSH_CONSTANT_SIZE: u32 = 8 * 4;
 const TRANSITION_PUSH_CONSTANT_OFFSET: u32 = BLUR_PUSH_CONSTANT_OFFSET + BLUR_PUSH_CONSTANT_SIZE;
@@ -41,6 +43,18 @@ struct CompositionPushConstants {
     position_axes: [f32; 4],
     uv_origin_scale: [f32; 4],
 }
+
+// Matches the three vec4 rows and enable flag in layer_shell.frag.
+#[repr(C)]
+struct ColorPushConstants {
+    rows: [f32; 12],
+    enabled: f32,
+}
+
+const _: () = assert!(
+    COLOR_PUSH_CONSTANT_OFFSET as usize + std::mem::size_of::<ColorPushConstants>()
+        <= TOTAL_PUSH_CONSTANT_SIZE as usize
+);
 
 pub struct VulkanRuntime {
     entry: ash::Entry,
@@ -65,6 +79,7 @@ pub struct Composition {
     pub destination: [f32; 4],
     pub transform: u32,
     pub clear: [f32; 4],
+    pub color_transform: Option<[f32; 12]>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]

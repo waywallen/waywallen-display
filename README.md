@@ -19,6 +19,21 @@ output as a regular surface, with zero-copy GPU sharing via DMA-BUF.
 - **Wayland layer-shell client** — standalone
   wallpaper client for compositors that expose `zwlr_layer_shell_v1`.
 
+## Wallpaper colors
+
+Choose **Wallpaper colors** below a wallpaper’s layout controls in Waywallen.
+The Qt Quick plugin, GTK presentation widget, and Wayland and X11 clients
+apply tint, hue, saturation, brightness and contrast without modifying the
+source buffers. The standalone clients apply edits to paused videos when
+the next frame arrives.
+
+Custom clients can register `waywallen_display_set_color_transform_callback`
+before connecting. Apply the three rows to premultiplied RGBA, clamp each
+result to the input alpha and preserve alpha. A null matrix restores the
+original colors. Keep the outgoing frame’s colors during transitions and
+save updates received between bindings for the next wallpaper. Clients that
+omit the callback continue receiving the existing v9 events.
+
 ## Install
 
 Prebuilt artifacts are published on the

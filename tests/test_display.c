@@ -29,6 +29,7 @@
 
 #include <assert.h>
 #include <errno.h>
+#include <math.h>
 #include <poll.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -65,6 +66,9 @@ struct test_state {
     int                  on_presentation_snapshot_count;
     int                  on_presentation_state_count;
     bool                 expect_observation;
+    bool                 expect_colors;
+    int                  color_callbacks;
+    bool                 invalid_color_length;
     bool                 has_identity;
     uint32_t             role;
     bool                 observation_patterns;
@@ -335,6 +339,8 @@ static int receive_client_capabilities(int client_fd, struct test_state* ts) {
     ww_req_client_capabilities_t caps;
     if (ww_req_client_capabilities_decode(body_buf, body_len, &caps) != WW_OK) return -1;
     assert(caps.has_identity);
+    assert(caps.has_color_transform == ts->expect_colors);
+    if (ts->expect_colors) assert(caps.color_transform);
     assert(caps.has_window_observation == ts->expect_observation);
     if (ts->expect_observation)
         assert(caps.window_observation.flags == (ts->observation_patterns ? 15u : 3u));
@@ -466,6 +472,60 @@ static int complete_handshake_capture_caps(int client_fd, struct test_state* ts)
 
 static int handler_full_handshake_capture_caps(int client_fd, struct test_state* ts) {
     return complete_handshake_capture_caps(client_fd, ts);
+}
+
+static int handler_colors(int client_fd, struct test_state* ts) {
+    if (complete_handshake_capture_caps(client_fd, ts) != 0) return -1;
+    float matrix[] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0 };
+    for (int i = 0; i < (ts->expect_colors ? 3 : 1); ++i) {
+        ww_evt_set_color_transform_t event = { .matrix = { 12, matrix } };
+        matrix[0]                          = i == 0 ? 0.5f : 1.0f;
+        if (i == 2) {
+            if (ts->invalid_color_length)
+                event.matrix.count = 11;
+            else
+                matrix[4] = NAN;
+        }
+        ww_buf_t buf;
+        ww_buf_init(&buf);
+        assert(ww_evt_set_color_transform_encode(&event, &buf) == WW_OK);
+        assert(ww_codec_send_event(
+                   client_fd, WW_EVT_SET_COLOR_TRANSFORM, buf.data, buf.len, NULL, 0) == 0);
+        ww_buf_free(&buf);
+    }
+    return 0;
+}
+
+static void cb_colors(void* data, const float* matrix) {
+    struct test_state* ts = data;
+    if (ts->color_callbacks == 0)
+        assert(matrix && matrix[0] == 0.5f && matrix[5] == 1.0f && matrix[10] == 1.0f);
+    else
+        assert(! matrix);
+    ts->color_callbacks++;
+}
+
+static void test_colors(bool supported, bool invalid_length) {
+    struct test_state ts;
+    ts_init(&ts);
+    ts.expect_colors         = supported;
+    ts.invalid_color_length  = invalid_length;
+    pthread_t            srv = spawn_server(&ts, handler_colors);
+    waywallen_display_t* d   = make_client(&ts);
+    if (supported)
+        assert(waywallen_display_set_color_transform_callback(d, cb_colors, &ts) == WAYWALLEN_OK);
+    assert(connect_test_display(d, ts.sock_path, 640, 480) == WAYWALLEN_OK);
+    assert(waywallen_display_set_color_transform_callback(d, NULL, NULL) == WAYWALLEN_ERR_STATE);
+    if (supported) {
+        assert(dispatch_next_event(d) == WAYWALLEN_OK);
+        assert(dispatch_next_event(d) == WAYWALLEN_OK);
+    }
+    assert(dispatch_next_event(d) == WAYWALLEN_ERR_PROTO);
+    assert(ts.color_callbacks == (supported ? 2 : 0));
+    assert(ts.on_disconnected_count == 1);
+    pthread_join(srv, NULL);
+    waywallen_display_free(d);
+    ts_teardown(&ts);
 }
 
 static int handler_window_observation(int client_fd, struct test_state* ts) {
@@ -2026,6 +2086,9 @@ int main(void) {
     test_undeclared_pause_effect_is_protocol_error();
     test_window_observation(false);
     test_window_observation(true);
+    test_colors(false, false);
+    test_colors(true, false);
+    test_colors(true, true);
     test_connect_to_nonexistent_socket();
     test_legacy_blocking_connect();
     test_begin_connect_immediate();

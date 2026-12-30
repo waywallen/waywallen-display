@@ -327,6 +327,7 @@ fn composition_uses_destination_and_source_rects() {
             destination: [100.0, 50.0, 200.0, 100.0],
             transform: 0,
             clear: [0.0; 4],
+            color_transform: None,
         },
         vk::Extent2D {
             width: 400,
@@ -350,6 +351,7 @@ fn clockwise_rotation_maps_pre_transform_space_to_display() {
             destination: [0.0, 0.0, 200.0, 100.0],
             transform: 1,
             clear: [0.0; 4],
+            color_transform: None,
         },
         vk::Extent2D {
             width: 100,

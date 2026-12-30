@@ -220,6 +220,12 @@ static void on_frame_ready_cb(void* user_data, const waywallen_frame_t* f) {
      * The synchronous handler owns any non-negative fd. */
 }
 
+static void on_color_transform_cb(void* user_data, const float* matrix) {
+    WwDisplay* self = WW_DISPLAY(user_data);
+    if (self->native_listener.color_transform)
+        self->native_listener.color_transform(self, matrix, self->native_listener_data);
+}
+
 static void on_presentation_snapshot_cb(void*                                    user_data,
                                         const waywallen_presentation_snapshot_t* presentation) {
     WwDisplay* self           = WW_DISPLAY(user_data);
@@ -621,9 +627,13 @@ gboolean ww_display_begin_connect(WwDisplay* self, const gchar* socket_path,
         .height      = (uint32_t)height,
         .refresh_mhz = (uint32_t)refresh_mhz,
     };
+    waywallen_display_set_color_transform_callback(
+        self->handle, self->native_listener.color_transform ? on_color_transform_cb : NULL, self);
     int rc = waywallen_display_begin_connect(
         self->handle, socket_path, display_name, instance_id, &metrics);
     if (rc == WAYWALLEN_OK) {
+        /* The previous binding has been retired. Older daemons never send a transform. */
+        on_color_transform_cb(self, NULL);
         self->connected = TRUE;
         return TRUE;
     }

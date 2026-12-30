@@ -581,6 +581,15 @@ int waywallen_display_set_metrics(waywallen_display_t*               d,
  */
 int waywallen_display_set_window_state(waywallen_display_t* d, uint32_t flags);
 
+/* Opt into wallpaper color transforms before connecting. The callback gets
+ * three row-major RGBA dot products on premultiplied colors, or NULL for
+ * identity. Clamp to [0, alpha] and preserve alpha. Copy before returning.
+ * Start each connection at identity for compatibility with older daemons. */
+typedef void (*waywallen_color_transform_callback_t)(void* user_data, const float matrix[12]);
+int waywallen_display_set_color_transform_callback(waywallen_display_t*                 d,
+                                                   waywallen_color_transform_callback_t callback,
+                                                   void*                                user_data);
+
 #define WAYWALLEN_WINDOW_OBSERVATION_APPLICATION_ID         (1u << 0)
 #define WAYWALLEN_WINDOW_OBSERVATION_TITLE                  (1u << 1)
 #define WAYWALLEN_WINDOW_OBSERVATION_APPLICATION_ID_PATTERN (1u << 2)

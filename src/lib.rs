@@ -511,6 +511,11 @@ extern "C" {
     ) -> c_int;
 
     pub fn waywallen_display_set_window_state(d: *mut waywallen_display_t, flags: u32) -> c_int;
+    pub fn waywallen_display_set_color_transform_callback(
+        d: *mut waywallen_display_t,
+        callback: Option<unsafe extern "C" fn(*mut c_void, *const [f32; 12])>,
+        user_data: *mut c_void,
+    ) -> c_int;
     pub fn waywallen_display_set_window_observation_callback(
         d: *mut waywallen_display_t,
         capabilities: u32,

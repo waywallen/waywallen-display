@@ -5,8 +5,9 @@ use super::effects::{
     transition_push_constants,
 };
 use super::{
-    full_color_range, ActiveTransition, BlankState, Composition, DirectRelease, PresentResult,
-    WsiPresenter, BLUR_PUSH_CONSTANT_OFFSET, SWAPCHAIN_ACQUIRE_TIMEOUT_NS,
+    full_color_range, ActiveTransition, BlankState, ColorPushConstants, Composition, DirectRelease,
+    PresentResult, WsiPresenter, BLUR_PUSH_CONSTANT_OFFSET, COLOR_PUSH_CONSTANT_OFFSET,
+    SWAPCHAIN_ACQUIRE_TIMEOUT_NS,
 };
 use crate as sys;
 use anyhow::{anyhow, Context, Result};
@@ -242,6 +243,27 @@ impl WsiPresenter {
                 std::mem::size_of_val(push),
             )
         });
+        // Apply colors only when sampling the source, before any blur or transition.
+        let push_colors = || unsafe {
+            let colors = ColorPushConstants {
+                rows: composition.color_transform.unwrap_or_default(),
+                enabled: if composition.color_transform.is_some() {
+                    1.0
+                } else {
+                    0.0
+                },
+            };
+            self.runtime.device.cmd_push_constants(
+                frame.command_buffer,
+                self.pipeline_layout,
+                vk::ShaderStageFlags::FRAGMENT,
+                COLOR_PUSH_CONSTANT_OFFSET,
+                std::slice::from_raw_parts(
+                    std::ptr::from_ref(&colors).cast::<u8>(),
+                    std::mem::size_of_val(&colors),
+                ),
+            );
+        };
         let swapchain_begin = vk::RenderPassBeginInfo::default()
             .render_pass(self.render_pass)
             .framebuffer(self.framebuffers[image_index as usize])
@@ -398,6 +420,7 @@ impl WsiPresenter {
                         0,
                         push_bytes,
                     );
+                    push_colors();
                     self.runtime
                         .device
                         .cmd_draw(frame.command_buffer, 6, 1, 0, 0);
@@ -561,6 +584,7 @@ impl WsiPresenter {
                     0,
                     push_bytes,
                 );
+                push_colors();
                 self.runtime
                     .device
                     .cmd_draw(frame.command_buffer, 6, 1, 0, 0);

@@ -30,7 +30,7 @@ jobs:
             pattern: build/waywallen-kde-*.zip
             packages: >-
               cmake gettext ninja-build g++ pkg-config
-              qt6-base-dev qt6-declarative-dev
+              qt6-base-dev qt6-declarative-dev qt6-shadertools-dev
               libegl-dev libgles-dev libvulkan-dev
           - name: gnome
             script: ./scripts/build_gnome_zip.sh

@@ -1,6 +1,8 @@
 #define _GNU_SOURCE
 #include "ww-shadow-paintable.h"
 
+#include "ww-display-private.h"
+
 #include <graphene.h>
 #include <gtk/gtk.h>
 
@@ -33,6 +35,10 @@ struct _WwShadowPaintable {
     float    dst[4];    /* x, y, w, h in display surface px */
     guint    transform; /* wl_output.transform 0-7 */
     float    clear[4];  /* letterbox RGBA */
+
+    gboolean          adjust_colors;
+    graphene_matrix_t color_matrix;
+    graphene_vec4_t   color_offset;
 };
 
 static void ww_shadow_paintable_iface_init(GdkPaintableInterface* iface);
@@ -95,6 +101,28 @@ static GdkTexture* build_texture(WwShadowPaintable* self) {
     return tex;
 }
 
+void _ww_shadow_paintable_set_color_transform(WwShadowPaintable* self, const float* m) {
+    self->adjust_colors = m != NULL;
+    if (m) {
+        /* GTK operates on straight RGB. Split the affine offset out of
+         * the alpha column and transpose the three rows for Graphene. */
+        const float values[16] = { m[0], m[4], m[8],  0, m[1], m[5], m[9], 0,
+                                   m[2], m[6], m[10], 0, 0,    0,    0,    1 };
+        graphene_matrix_init_from_float(&self->color_matrix, values);
+        graphene_vec4_init(&self->color_offset, m[3], m[7], m[11], 0);
+    }
+    gdk_paintable_invalidate_contents(GDK_PAINTABLE(self));
+}
+
+/* Transform only wallpaper pixels, before blending with the clear color or another binding. */
+static void append_texture(WwShadowPaintable* self, GtkSnapshot* snapshot,
+                           const graphene_rect_t* bounds) {
+    if (self->adjust_colors)
+        gtk_snapshot_push_color_matrix(snapshot, &self->color_matrix, &self->color_offset);
+    gtk_snapshot_append_texture(snapshot, self->tex, bounds);
+    if (self->adjust_colors) gtk_snapshot_pop(snapshot);
+}
+
 /* Draw source rect of self->tex into dest rect: scale the full texture
  * so src maps onto dst, clip to dst. */
 static void draw_src_to_dst(WwShadowPaintable* self, GtkSnapshot* s, const float src[4],
@@ -116,7 +144,7 @@ static void draw_src_to_dst(WwShadowPaintable* self, GtkSnapshot* s, const float
 
     graphene_rect_t full;
     graphene_rect_init(&full, 0.0f, 0.0f, (float)self->width, (float)self->height);
-    gtk_snapshot_append_texture(s, self->tex, &full);
+    append_texture(self, s, &full);
 
     gtk_snapshot_restore(s);
     gtk_snapshot_pop(s); /* clip */
@@ -144,7 +172,7 @@ static void snapshot_vfunc(GdkPaintable* paintable, GdkSnapshot* snapshot, doubl
     if (! self->have_composition) {
         graphene_rect_t rect;
         graphene_rect_init(&rect, 0.0f, 0.0f, (float)width, (float)height);
-        gtk_snapshot_append_texture(s, self->tex, &rect);
+        append_texture(self, s, &rect);
         return;
     }
 
@@ -296,6 +324,7 @@ void ww_shadow_paintable_clear(WwShadowPaintable* self) {
         close(self->fd);
         self->fd = -1;
     }
+    self->adjust_colors    = FALSE;
     self->have_shadow      = FALSE;
     self->have_composition = FALSE;
     memset(self->src, 0, sizeof(self->src));

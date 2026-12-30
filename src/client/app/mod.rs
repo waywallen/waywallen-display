@@ -92,6 +92,7 @@ pub struct FrameConfig {
     pub destination: [f32; 4],
     pub transform: u32,
     pub clear: [f32; 4],
+    pub color_transform: Option<[f32; 12]>,
 }
 
 impl Default for FrameConfig {
@@ -101,6 +102,7 @@ impl Default for FrameConfig {
             destination: [0.0; 4],
             transform: 0,
             clear: [0.0; 4],
+            color_transform: None,
         }
     }
 }

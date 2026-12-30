@@ -9,7 +9,7 @@ set(CMAKE_AUTOMOC ON)
 
 include(GNUInstallDirs)
 
-find_package(Qt6 6.2 REQUIRED COMPONENTS Quick Gui Qml DBus)
+find_package(Qt6 6.2 REQUIRED COMPONENTS Quick Gui Qml DBus ShaderTools)
 find_package(Vulkan QUIET)
 
 # CI builds the KDE kpackage with an alt URI so it doesn't collide with
@@ -33,6 +33,8 @@ qt_add_qml_module(waywallen-display-qml
         QtPresentationTypes.hpp
         QsgPresentationNode.hpp
         QsgPresentationNode.cpp
+        WallpaperImageNode.hpp
+        WallpaperImageNode.cpp
         WaywallenDisplay.hpp
         WindowPattern.hpp
         WaywallenDisplay.cpp
@@ -41,6 +43,10 @@ qt_add_qml_module(waywallen-display-qml
     OUTPUT_DIRECTORY
         ${CMAKE_CURRENT_BINARY_DIR}/${_ww_qml_uri_path}
 )
+
+qt6_add_shaders(waywallen-display-qml "wallpaper_color_shaders"
+    PREFIX "/waywallen/display"
+    BATCHABLE FILES wallpaper.vert wallpaper.frag)
 
 if(Vulkan_FOUND)
     target_compile_definitions(waywallen-display-qml PRIVATE WW_HAVE_VULKAN=1)
@@ -71,6 +77,19 @@ target_link_options(waywallen-display-qml PRIVATE
     -Wl,--as-needed)
 
 if(WAYWALLEN_DISPLAY_BUILD_TESTS AND WAYWALLEN_DISPLAY_BUILD_QML_TESTS)
+    add_executable(test_wallpaper_colors ../../tests/test_wallpaper_colors.cpp
+        WallpaperImageNode.cpp QsgPresentationNode.cpp)
+    target_include_directories(test_wallpaper_colors PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+    target_link_libraries(test_wallpaper_colors PRIVATE Qt6::Quick waywallen_display_static)
+    qt6_add_shaders(test_wallpaper_colors "test_wallpaper_color_shaders"
+        PREFIX "/waywallen/display"
+        BATCHABLE FILES wallpaper.vert wallpaper.frag)
+    add_test(NAME test_wallpaper_colors COMMAND test_wallpaper_colors)
+    set_tests_properties(test_wallpaper_colors PROPERTIES SKIP_RETURN_CODE 77)
+    add_test(NAME test_wallpaper_color_switches COMMAND test_wallpaper_colors --switches)
+    set_tests_properties(test_wallpaper_color_switches PROPERTIES ENVIRONMENT
+        "QT_QPA_PLATFORM=offscreen;QT_QUICK_BACKEND=software")
+
     add_executable(test_render_session_shutdown
         ../../tests/test_render_session_shutdown.cpp RenderSessionResources.cpp)
     target_include_directories(test_render_session_shutdown PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})

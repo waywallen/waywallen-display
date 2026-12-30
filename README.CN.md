@@ -18,6 +18,19 @@ Linux 桌面环境把 `waywallen` 的壁纸输出当作普通 surface 显示，�
 - **Wayland layer-shell 客户端** —— 面向暴露 `zwlr_layer_shell_v1` 的
   compositor 的独立壁纸客户端。
 
+## 壁纸颜色
+
+在 Waywallen 的壁纸详情中，打开布局选项下方的**壁纸颜色**。
+Qt Quick 插件、GTK 显示组件、Wayland 和 X11 客户端都可以调整着色、色相、
+饱和度、亮度和对比度，无需修改源缓冲区。对于已暂停的视频，
+独立客户端会在收到下一帧时应用调整。
+
+自定义客户端可以在连接前调用 `waywallen_display_set_color_transform_callback`。
+将三行矩阵分别与预乘的 RGBA 向量做点积，将每个结果限制在 0 到输入
+alpha 之间，并保留原始 alpha。空指针表示恢复原色。切换壁纸时，
+保留上一帧的颜色，缓存解绑后收到的调整，供下次绑定使用。
+未注册回调的客户端将继续接收原有的 v9 事件。
+
 ## 安装
 
 预编译产物发布在
