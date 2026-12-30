@@ -6,12 +6,14 @@
 #include <waywallen_display_presentation.h>
 
 #include <math.h>
+#include <string.h>
 #include <unistd.h>
 
 typedef struct {
     WwShadowPaintable* paintable;
     guint64            buffer_generation;
     guint64            composition_generation;
+    gboolean           frame_ready;
 } WwPresentationContent;
 
 struct _WwPresentationWidget {
@@ -23,6 +25,11 @@ struct _WwPresentationWidget {
     WwPresentationContent current;
     WwPresentationContent candidate;
     WwShadowPaintable*    outgoing;
+
+    /* The stream can announce the next transform between Unbind and Bind.
+     * Each paintable keeps its own copy when its binding retires. */
+    gboolean have_colors;
+    float    colors[12];
 
     waywallen_presentation_controller_t* controller;
     guint64                              submission_serial;
@@ -74,6 +81,7 @@ static void content_clear(WwPresentationContent* content) {
     g_clear_object(&content->paintable);
     content->buffer_generation      = 0;
     content->composition_generation = 0;
+    content->frame_ready            = FALSE;
 }
 
 static void clear_outgoing(WwPresentationWidget* self) { g_clear_object(&self->outgoing); }
@@ -464,11 +472,30 @@ static void on_display_frame(WwDisplay* display, const waywallen_frame_t* frame,
     ww_display_close_fd(frame->release_syncobj_fd);
 }
 
+static void on_display_colors(WwDisplay* display, const float* matrix, void* user_data) {
+    (void)display;
+    WwPresentationWidget* self = WW_PRESENTATION_WIDGET(user_data);
+    self->have_colors          = matrix != NULL;
+    if (matrix) memcpy(self->colors, matrix, sizeof(self->colors));
+
+    WwShadowPaintable* target = self->candidate.paintable;
+    if (! target && self->current.buffer_generation != 0) target = self->current.paintable;
+    if (! target) return;
+    _ww_shadow_paintable_set_color_transform(target, matrix);
+    gtk_widget_queue_draw(GTK_WIDGET(self));
+}
+
 static void on_display_presentation(WwDisplay*                               display,
                                     const waywallen_presentation_snapshot_t* presentation,
                                     void*                                    user_data) {
     (void)display;
     WwPresentationWidget* self = WW_PRESENTATION_WIDGET(user_data);
+    if (presentation->config.generation == 0) {
+        /* Disconnect can precede the release callback. Keep the last displayed pixels intact. */
+        self->have_colors = FALSE;
+        if (self->candidate.paintable)
+            ww_presentation_widget_retire_binding(self, self->candidate.buffer_generation);
+    }
     ww_presentation_widget_set_transition(self,
                                           presentation->config.generation,
                                           (WwTransitionKind)presentation->config.transition.kind,
@@ -483,6 +510,7 @@ static const WwDisplayNativeListener kDisplayListener = {
     .textures_releasing    = on_display_textures_releasing,
     .composition_config    = on_display_composition,
     .frame_ready           = on_display_frame,
+    .color_transform       = on_display_colors,
     .presentation_snapshot = on_display_presentation,
 };
 
@@ -518,6 +546,7 @@ gboolean ww_presentation_widget_stage_shadow(
         g_object_unref(paintable);
         return FALSE;
     }
+    if (self->have_colors) _ww_shadow_paintable_set_color_transform(paintable, self->colors);
     ww_shadow_paintable_set_composition(
         paintable, sx, sy, sw, sh, dx, dy, dw, dh, transform, cr, cg, cb, ca);
 
@@ -586,11 +615,14 @@ void ww_presentation_widget_set_composition(WwPresentationWidget* self,
 void ww_presentation_widget_retire_binding(WwPresentationWidget* self, guint64 buffer_generation) {
     g_return_if_fail(WW_IS_PRESENTATION_WIDGET(self));
     if (self->candidate.buffer_generation == buffer_generation) content_clear(&self->candidate);
+    /* Retain the last frame for the transition, but stop routing live edits to it. */
+    if (self->current.buffer_generation == buffer_generation) self->current.buffer_generation = 0;
     waywallen_presentation_controller_retire_incoming(self->controller, buffer_generation);
 }
 
 static gboolean present_candidate(WwPresentationWidget* self) {
-    if (! self->candidate.paintable || self->submission_pending) return FALSE;
+    /* Transition completion or reconfiguration can run before the new producer's first frame. */
+    if (! self->candidate.frame_ready || self->submission_pending) return FALSE;
 
     waywallen_presentation_content_t incoming = { 0 };
     if (! waywallen_presentation_controller_incoming_for(
@@ -661,6 +693,7 @@ static gboolean present_candidate(WwPresentationWidget* self) {
 
 void ww_presentation_widget_frame_ready(WwPresentationWidget* self, guint64 buffer_generation) {
     g_return_if_fail(WW_IS_PRESENTATION_WIDGET(self));
+    if (buffer_generation == 0) return;
     if (self->candidate.buffer_generation != buffer_generation) {
         if (self->current.buffer_generation == buffer_generation && self->current.paintable) {
             ww_shadow_paintable_refresh(self->current.paintable);
@@ -670,6 +703,7 @@ void ww_presentation_widget_frame_ready(WwPresentationWidget* self, guint64 buff
     }
 
     ww_shadow_paintable_refresh(self->candidate.paintable);
+    self->candidate.frame_ready = TRUE;
     present_candidate(self);
 }
 
@@ -703,6 +737,7 @@ void ww_presentation_widget_clear(WwPresentationWidget* self) {
     content_clear(&self->candidate);
     content_clear(&self->current);
     waywallen_presentation_controller_reset(self->controller);
+    self->have_colors           = FALSE;
     self->submission_serial     = 0;
     self->submission_transition = FALSE;
     self->submission_pending    = FALSE;
