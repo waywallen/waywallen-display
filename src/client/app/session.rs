@@ -27,6 +27,12 @@ pub fn publish_window_state(binding: &OutputBinding, display: DisplayPtr) -> i32
     }
 }
 
+unsafe extern "C" fn on_color_transform(user_data: *mut c_void, matrix: *const [f32; 12]) {
+    let binding = &*(user_data as *const OutputBinding);
+    // Apply this on the next frame. The daemon requests one for static images.
+    binding.config.lock().unwrap().color_transform = matrix.as_ref().copied();
+}
+
 unsafe extern "C" fn on_window_observation_config(
     user_data: *mut c_void,
     config: *const sys::waywallen_window_observation_config_t,
@@ -353,6 +359,17 @@ fn start_display_session(
         let rc = unsafe { sys::waywallen_display_set_transition_caps(display, transition_caps) };
         if rc < 0 {
             bail!("waywallen_display_set_transition_caps failed: {rc}");
+        }
+        binding.config.lock().unwrap().color_transform = None;
+        let rc = unsafe {
+            sys::waywallen_display_set_color_transform_callback(
+                display,
+                Some(on_color_transform),
+                Rc::as_ptr(binding) as *mut c_void,
+            )
+        };
+        if rc < 0 {
+            bail!("waywallen_display_set_color_transform_callback failed: {rc}");
         }
         binding.watcher.configure(None);
         if observation_available {
