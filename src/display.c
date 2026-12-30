@@ -212,6 +212,8 @@ struct waywallen_display {
     void*                                   window_observation_data;
     waywallen_window_observation_config_t   window_observation_config;
     bool                                    has_window_observation_config;
+    waywallen_color_transform_callback_t    color_transform_callback;
+    void*                                   color_transform_data;
     bool                                    window_state_dirty_after_register;
     /* DRM render-node id of the GPU this display will sample dmabufs on.
      * Populated by waywallen_display_bind_egl/bind_vulkan via the
@@ -1727,6 +1729,8 @@ static int hs_advance_one(waywallen_display_t* d) {
             .transition             = { .flags = d->transition_caps },
             .has_identity           = true,
             .identity               = { .role = (uint32_t)d->role },
+            .has_color_transform    = d->color_transform_callback != NULL,
+            .color_transform        = true,
         };
         int rc2 = hs_queue_request(d, WW_REQ_CLIENT_CAPABILITIES, enc_client_capabilities, &caps);
         if (rc2 != WAYWALLEN_OK) {
@@ -1888,6 +1892,16 @@ int waywallen_display_set_role(waywallen_display_t* d, waywallen_display_role_t 
         return WAYWALLEN_ERR_INVAL;
     if (d->conn != WW_CONN_DISCONNECTED && d->conn != WW_CONN_DEAD) return WAYWALLEN_ERR_STATE;
     d->role = role;
+    return WAYWALLEN_OK;
+}
+
+int waywallen_display_set_color_transform_callback(waywallen_display_t*                 d,
+                                                   waywallen_color_transform_callback_t callback,
+                                                   void*                                user_data) {
+    if (! d) return WAYWALLEN_ERR_INVAL;
+    if (d->conn != WW_CONN_DISCONNECTED && d->conn != WW_CONN_DEAD) return WAYWALLEN_ERR_STATE;
+    d->color_transform_callback = callback;
+    d->color_transform_data     = user_data;
     return WAYWALLEN_OK;
 }
 
@@ -3094,6 +3108,30 @@ int waywallen_display_dispatch(waywallen_display_t* d) {
     int      ret;
 
     switch (op) {
+    case WW_EVT_SET_COLOR_TRANSFORM: {
+        ww_evt_set_color_transform_t event;
+        close_all_fds(fd_buf, n_fds);
+        if (! d->color_transform_callback || n_fds != 0 ||
+            ww_evt_set_color_transform_decode(body_buf, body_len, &event) != WW_OK) {
+            ret = WAYWALLEN_ERR_PROTO;
+            break;
+        }
+        static const float identity[] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0 };
+        bool               valid   = event.matrix.count == sizeof(identity) / sizeof(identity[0]);
+        bool               neutral = true;
+        for (uint32_t i = 0; valid && i < event.matrix.count; ++i) {
+            const float value = event.matrix.data[i];
+            valid             = isfinite(value);
+            if (value != identity[i]) neutral = false;
+        }
+        if (valid) {
+            d->color_transform_callback(d->color_transform_data,
+                                        neutral ? NULL : event.matrix.data);
+        }
+        ww_evt_set_color_transform_free(&event);
+        ret = valid ? WAYWALLEN_OK : WAYWALLEN_ERR_PROTO;
+        break;
+    }
     case WW_EVT_SET_WINDOW_OBSERVATION_CONFIG: {
         ww_evt_set_window_observation_config_t event;
         bool                                   valid = d->window_observation_callback && n_fds == 0;
@@ -3185,6 +3223,8 @@ int waywallen_display_dispatch(waywallen_display_t* d) {
     collect_relay_pending_pools(d);
     if (op == WW_EVT_SET_WINDOW_OBSERVATION_CONFIG && ret < 0)
         fire_disconnected(d, ret, "invalid window observation config");
+    if (op == WW_EVT_SET_COLOR_TRANSFORM && ret < 0)
+        fire_disconnected(d, ret, "invalid color transform");
     flush_dead_event(d); /* must be last; may free d */
     return ret;
 }

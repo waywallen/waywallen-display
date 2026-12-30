@@ -1690,6 +1690,13 @@ static int ww_req_client_capabilities_read(ww_rd_t *reader, ww_req_client_capabi
             if (field.pos != field.len) return WW_ERR_TRAILING;
             value->has_identity = true;
             break;
+        case 5:
+            if (kind != 1) return WW_ERR_BAD_ARRAY;
+            if ((rc = tagged_validate(kind, field))) return rc;
+            if ((rc = rd_bool(&field, &value->color_transform))) return rc;
+            if (field.pos != field.len) return WW_ERR_TRAILING;
+            value->has_color_transform = true;
+            break;
         default: break;
         }
     }
@@ -1735,6 +1742,15 @@ int ww_req_client_capabilities_encode(const ww_req_client_capabilities_t *m, ww_
         size_t length_pos = out->len;
         if ((rc = w_u32(out, 0))) return rc;
         if ((rc = w_display_identity(out, &m->identity))) return rc;
+        if (out->len - length_pos - 4 > UINT32_MAX) return WW_ERR_OVERFLOW;
+        tagged_patch_u32(out, length_pos, (uint32_t)(out->len - length_pos - 4));
+    }
+    if (m->has_color_transform) {
+        if ((rc = w_u32(out, 5))) return rc;
+        if ((rc = w_u32(out, 1))) return rc;
+        size_t length_pos = out->len;
+        if ((rc = w_u32(out, 0))) return rc;
+        if ((rc = w_bool(out, m->color_transform))) return rc;
         if (out->len - length_pos - 4 > UINT32_MAX) return WW_ERR_OVERFLOW;
         tagged_patch_u32(out, length_pos, (uint32_t)(out->len - length_pos - 4));
     }
@@ -2259,6 +2275,77 @@ void ww_evt_set_window_observation_config_free(ww_evt_set_window_observation_con
 }
 
 uint32_t ww_evt_set_window_observation_config_expected_fds(const ww_evt_set_window_observation_config_t *m) {
+    (void)m;
+    return 0;
+}
+
+static int ww_evt_set_color_transform_read(ww_rd_t *reader, ww_evt_set_color_transform_t *value) {
+    int rc;
+    (void)value;
+    ww_tagged_reader_t fields;
+    if ((rc = tagged_begin(reader, &fields))) return rc;
+    bool seen_matrix = false;
+    while (fields.body.pos != fields.body.len) {
+        uint32_t tag, kind;
+        ww_rd_t field;
+        if ((rc = tagged_next(&fields, &tag, &kind, &field))) return rc;
+        switch (tag) {
+        case 1:
+            if (kind != 262) return WW_ERR_BAD_ARRAY;
+            if ((rc = tagged_validate(kind, field))) return rc;
+            if ((rc = rd_array_f32(&field, &value->matrix))) return rc;
+            if (field.pos != field.len) return WW_ERR_TRAILING;
+            seen_matrix = true;
+            break;
+        default: break;
+        }
+    }
+    if (!seen_matrix) return WW_ERR_SHORT;
+    return WW_OK;
+}
+
+int ww_evt_set_color_transform_encode(const ww_evt_set_color_transform_t *m, ww_buf_t *out) {
+    int rc;
+    (void)m;
+    if ((rc = w_u32(out, 1))) return rc;
+    size_t body_length_pos = out->len;
+    if ((rc = w_u32(out, 0))) return rc;
+    {
+        if ((rc = w_u32(out, 1))) return rc;
+        if ((rc = w_u32(out, 262))) return rc;
+        size_t length_pos = out->len;
+        if ((rc = w_u32(out, 0))) return rc;
+        if ((rc = w_array_f32(out, &m->matrix))) return rc;
+        if (out->len - length_pos - 4 > UINT32_MAX) return WW_ERR_OVERFLOW;
+        tagged_patch_u32(out, length_pos, (uint32_t)(out->len - length_pos - 4));
+    }
+    if (out->len - body_length_pos - 4 > 65520) return WW_ERR_OVERFLOW;
+    tagged_patch_u32(out, body_length_pos, (uint32_t)(out->len - body_length_pos - 4));
+    return WW_OK;
+}
+
+int ww_evt_set_color_transform_decode(const uint8_t *buf, size_t len, ww_evt_set_color_transform_t *out) {
+    memset(out, 0, sizeof(*out));
+    ww_rd_t r = { buf, 0, len };
+    int rc;
+    if ((rc = ww_evt_set_color_transform_read(&r, out))) goto fail;
+    if (r.pos != r.len) {
+        int rc2 = WW_ERR_TRAILING;
+        (void)rc2;
+        ww_evt_set_color_transform_free(out);
+        return WW_ERR_TRAILING;
+    }
+    return WW_OK;
+fail:
+    ww_evt_set_color_transform_free(out);
+    return rc;
+}
+
+void ww_evt_set_color_transform_free(ww_evt_set_color_transform_t *m) {
+    free(m->matrix.data); m->matrix.data = NULL; m->matrix.count = 0;
+}
+
+uint32_t ww_evt_set_color_transform_expected_fds(const ww_evt_set_color_transform_t *m) {
     (void)m;
     return 0;
 }
