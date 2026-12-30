@@ -302,6 +302,25 @@ impl BlankState {
     }
 }
 
+#[derive(Default)]
+struct SwapchainUpdate {
+    resize: Option<vk::Extent2D>,
+    // Keep WSI recovery independent of size changes, even at the same extent.
+    invalidated: bool,
+}
+
+impl SwapchainUpdate {
+    fn request_resize(&mut self, current: vk::Extent2D, requested: vk::Extent2D) {
+        // Multiple scale/configure events can arrive before the next present.
+        // Returning to the current extent cancels any intermediate resize.
+        self.resize = (requested != current).then_some(requested);
+    }
+
+    fn target(&self, current: vk::Extent2D) -> Option<vk::Extent2D> {
+        self.resize.or(self.invalidated.then_some(current))
+    }
+}
+
 pub struct WsiPresenter {
     runtime: Arc<VulkanRuntime>,
     surface: vk::SurfaceKHR,
@@ -335,7 +354,7 @@ pub struct WsiPresenter {
     direct_binding: Option<DirectBinding>,
     pending_direct_frame: Option<DirectFrame>,
     blank_state: BlankState,
-    recreate_extent: Option<vk::Extent2D>,
+    swapchain_update: SwapchainUpdate,
     retired_swapchains: Vec<RetiredSwapchain>,
 }
 
@@ -383,7 +402,7 @@ impl WsiPresenter {
             direct_binding: None,
             pending_direct_frame: None,
             blank_state: BlankState::Inactive,
-            recreate_extent: None,
+            swapchain_update: SwapchainUpdate::default(),
             retired_swapchains: Vec::new(),
         };
         presenter.initialize(extent)?;
@@ -394,10 +413,7 @@ impl WsiPresenter {
 impl WsiPresenter {
     pub fn request_resize(&mut self, width: u32, height: u32) {
         let extent = vk::Extent2D { width, height };
-        if self.extent != extent {
-            self.recreate_extent = Some(extent);
-            self.blank_state.invalidate_swapchain();
-        }
+        self.swapchain_update.request_resize(self.extent, extent);
     }
 
     pub fn supports_pause_blur(&self) -> bool {
