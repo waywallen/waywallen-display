@@ -5,7 +5,6 @@
 #include <QQuickWindow>
 #include <QSGClipNode>
 #include <QSGGeometry>
-#include <QSGImageNode>
 #include <QSGOpacityNode>
 #include <QSGRectangleNode>
 #include <QSGTexture>
@@ -15,19 +14,12 @@
 
 PresentationNode* PresentationNode::create(QQuickWindow* window) {
     auto* clear = window->createRectangleNode();
-    auto* image = window->createImageNode();
-    if (! clear || ! image) {
-        delete clear;
-        delete image;
-        return nullptr;
-    }
-    return new PresentationNode(clear, image);
+    if (! clear) return nullptr;
+    return new PresentationNode(clear);
 }
 
-PresentationNode::PresentationNode(QSGRectangleNode* clear, QSGImageNode* image)
-    : clearNode(clear), transformNode(new QSGTransformNode()), imageNode(image) {
-    imageNode->setFiltering(QSGTexture::Linear);
-    imageNode->setOwnsTexture(true);
+PresentationNode::PresentationNode(QSGRectangleNode* clear)
+    : clearNode(clear), transformNode(new QSGTransformNode()), imageNode(new WallpaperImageNode) {
     appendChildNode(clearNode);
     appendChildNode(transformNode);
     transformNode->appendChildNode(imageNode);
@@ -53,38 +45,28 @@ TransitionNode* TransitionNode::create(QQuickWindow* window, qulonglong serial,
         return nullptr;
     }
     auto* outgoingClear = window->createRectangleNode();
-    auto* outgoingNode  = window->createImageNode();
     auto* incomingClear = window->createRectangleNode();
-    auto* incomingNode  = window->createImageNode();
-    if (! outgoingClear || ! outgoingNode || ! incomingClear || ! incomingNode) {
+    if (! outgoingClear || ! incomingClear) {
         delete outgoingClear;
-        delete outgoingNode;
         delete incomingClear;
-        delete incomingNode;
         delete outgoing;
         delete incoming;
         return nullptr;
     }
-    return new TransitionNode(
-        serial, outgoingClear, outgoing, outgoingNode, incomingClear, incoming, incomingNode);
+    return new TransitionNode(serial, outgoingClear, outgoing, incomingClear, incoming);
 }
 
 TransitionNode::TransitionNode(qulonglong serial, QSGRectangleNode* outgoingClear,
-                               QSGTexture* outgoingTexture, QSGImageNode* outgoingNode,
-                               QSGRectangleNode* incomingClear, QSGTexture* incomingTexture,
-                               QSGImageNode* incomingNode)
+                               QSGTexture* outgoingTexture, QSGRectangleNode* incomingClear,
+                               QSGTexture* incomingTexture)
     : m_serial(serial),
       m_outgoingClear(outgoingClear),
-      m_outgoingNode(outgoingNode),
+      m_outgoingNode(new WallpaperImageNode),
       m_incomingClear(incomingClear),
-      m_incomingNode(incomingNode),
+      m_incomingNode(new WallpaperImageNode),
       m_clipGeometry(new QSGGeometry(QSGGeometry::defaultAttributes_Point2D(), 100)) {
     m_outgoingNode->setTexture(outgoingTexture);
-    m_outgoingNode->setOwnsTexture(true);
-    m_outgoingNode->setFiltering(QSGTexture::Linear);
     m_incomingNode->setTexture(incomingTexture);
-    m_incomingNode->setOwnsTexture(true);
-    m_incomingNode->setFiltering(QSGTexture::Linear);
 
     m_incomingOpacity   = new QSGOpacityNode();
     m_clipNode          = new QSGClipNode();
@@ -109,38 +91,47 @@ void TransitionNode::updateScene(WaywallenDisplay::TransitionKind kind, qreal pr
                                  quint32 angle, const QPointF& origin, const QRectF& bounds,
                                  const waywallen_presentation_content_t& outgoingContent,
                                  const waywallen_presentation_content_t& incomingContent,
-                                 int displayWidth, int displayHeight) {
+                                 int displayWidth, int displayHeight,
+                                 const WallpaperColors& colors) {
     m_outgoingClear->setRect(bounds);
     m_outgoingClear->setColor(qtColor(outgoingContent.config.clear_color));
-    PresentationNode::configureImage(
-        m_outgoingNode, m_outgoingTransform, outgoingContent, bounds, displayWidth, displayHeight);
+    PresentationNode::configureImage(m_outgoingNode,
+                                     m_outgoingTransform,
+                                     outgoingContent,
+                                     bounds,
+                                     displayWidth,
+                                     displayHeight,
+                                     colors.outgoing);
 
     m_incomingClear->setRect(bounds);
     m_incomingClear->setColor(qtColor(incomingContent.config.clear_color));
-    PresentationNode::configureImage(
-        m_incomingNode, m_incomingTransform, incomingContent, bounds, displayWidth, displayHeight);
+    PresentationNode::configureImage(m_incomingNode,
+                                     m_incomingTransform,
+                                     incomingContent,
+                                     bounds,
+                                     displayWidth,
+                                     displayHeight,
+                                     colors.current);
     updateClip(kind, progress, angle, origin, bounds);
 }
 
-void PresentationNode::configureImage(QSGImageNode* imageNode, QSGTransformNode* transformNode,
+void PresentationNode::configureImage(WallpaperImageNode*                     imageNode,
+                                      QSGTransformNode*                       transformNode,
                                       const waywallen_presentation_content_t& content,
-                                      const QRectF& bounds, int displayWidth, int displayHeight) {
-    const QRectF sourceRect = qtRect(content.config.source_rect);
-    const QRectF destRect   = qtRect(content.config.dest_rect);
-    if (sourceRect.width() > 0 && sourceRect.height() > 0) {
-        imageNode->setSourceRect(sourceRect);
-    } else {
-        imageNode->setSourceRect(QRectF(0, 0, content.width, content.height));
-    }
-
-    if (destRect.width() > 0 && destRect.height() > 0 && displayWidth > 0 && displayHeight > 0) {
+                                      const QRectF& bounds, int displayWidth, int displayHeight,
+                                      const WallpaperColorTransform& colors) {
+    QRectF sourceRect = qtRect(content.config.source_rect);
+    QRectF destRect   = qtRect(content.config.dest_rect);
+    if (sourceRect.isEmpty()) sourceRect = QRectF(0, 0, content.width, content.height);
+    if (! destRect.isEmpty() && displayWidth > 0 && displayHeight > 0) {
         const qreal sx = bounds.width() / qreal(displayWidth);
         const qreal sy = bounds.height() / qreal(displayHeight);
-        imageNode->setRect(QRectF(
-            destRect.x() * sx, destRect.y() * sy, destRect.width() * sx, destRect.height() * sy));
+        destRect       = QRectF(
+            destRect.x() * sx, destRect.y() * sy, destRect.width() * sx, destRect.height() * sy);
     } else {
-        imageNode->setRect(bounds);
+        destRect = bounds;
     }
+    imageNode->configure(sourceRect, destRect, colors);
 
     const auto matrix = qtCompositionTransform(content.config.transform, bounds.size());
     if (transformNode->matrix() != matrix) {

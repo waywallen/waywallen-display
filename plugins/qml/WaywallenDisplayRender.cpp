@@ -12,7 +12,6 @@
 #include <QOpenGLExtraFunctions>
 #include <QPointer>
 #include <QQuickWindow>
-#include <QSGImageNode>
 #include <QSGRectangleNode>
 #include <QSGRendererInterface>
 #include <QSGTexture>
@@ -245,6 +244,7 @@ QSGNode* WaywallenDisplay::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData
         }
         QMutexLocker lock(&m_pendingMutex);
         m_outgoingContent = ContentSnapshot {};
+        m_colors.outgoing.reset();
     }
 
     bool retirementPending = resources && resources->collectRetired(frameSlot, frameSerial);
@@ -615,6 +615,7 @@ QSGNode* WaywallenDisplay::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData
                 promoted =
                     waywallen_presentation_controller_promote(m_presentationState, promotionSerial);
                 if (promoted) {
+                    m_colors.promote(promotionTransition);
                     m_candidatePrepareSerial  = 0;
                     m_promotionSerial         = 0;
                     m_promotionUsesTransition = false;
@@ -661,9 +662,11 @@ QSGNode* WaywallenDisplay::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData
     }
 
     ContentSnapshot presented {};
+    WallpaperColors colors;
     {
         QMutexLocker lk(&m_pendingMutex);
         (void)waywallen_presentation_controller_displayed(m_presentationState, &presented);
+        colors = m_colors;
     }
 
     waywallen_egl_presentable_descriptor_t currentEglDescriptor {};
@@ -773,7 +776,8 @@ QSGNode* WaywallenDisplay::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData
                                         outgoingContent,
                                         presented,
                                         m_displayWidth,
-                                        m_displayHeight);
+                                        m_displayHeight,
+                                        colors);
             m_presentedLastFrameSlot    = frameSlot;
             m_presentedLastFrameSerial  = frameSerial;
             m_transitionLastFrameSlot   = frameSlot;
@@ -789,6 +793,7 @@ QSGNode* WaywallenDisplay::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData
         m_transitionProgress            = 1.0;
         m_frameSubmissionUsesTransition = false;
         m_outgoingContent               = ContentSnapshot {};
+        m_colors.outgoing.reset();
         lock.unlock();
         if (resources && resources->hasOutgoing()) {
             resources->retireOutgoing({ m_presentedLastFrameSlot, m_presentedLastFrameSerial });
@@ -844,7 +849,7 @@ QSGNode* WaywallenDisplay::updatePaintNode(QSGNode* oldNode, UpdatePaintNodeData
     }
 
     PresentationNode::configureImage(
-        node, xformNode, presented, bounds, m_displayWidth, m_displayHeight);
+        node, xformNode, presented, bounds, m_displayWidth, m_displayHeight, colors.current);
 
     m_presentedLastFrameSlot   = frameSlot;
     m_presentedLastFrameSerial = frameSerial;

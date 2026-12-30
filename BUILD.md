@@ -31,7 +31,7 @@ socket path: $XDG_RUNTIME_DIR/waywallen/display.sock
 | `pkg-config` | ✓ | locates `egl` / `glesv2` / `vulkan` headers |
 | `egl`, `glesv2` headers | EGL backend | runtime libs are `dlopen`-ed |
 | `vulkan` headers | Vulkan backend | runtime lib is `dlopen`-ed |
-| Qt 6 (Quick, Gui, Qml, DBus) | QML plugin | `WAYWALLEN_DISPLAY_PLUGIN_QML=ON` |
+| Qt 6 (Quick, Gui, Qml, DBus, ShaderTools) | QML plugin | `WAYWALLEN_DISPLAY_PLUGIN_QML=ON` |
 | GNU gettext tools | translations | `xgettext`, `msginit`, `msgmerge`, `msgfmt` |
 
 ## Quick start

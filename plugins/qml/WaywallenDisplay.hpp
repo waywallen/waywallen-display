@@ -1,6 +1,7 @@
 #pragma once
 
 #include "WindowPattern.hpp"
+#include "WallpaperImageNode.hpp"
 
 #include <waywallen_display.h>
 
@@ -434,6 +435,7 @@ private:
     bool                                 m_promotionUsesTransition { false };
     qulonglong                           m_frameSubmissionSerial { 0 };
     bool                                 m_frameSubmissionUsesTransition { false };
+    WallpaperColors                      m_colors;
     ContentSnapshot                      m_outgoingContent;
     bool                                 m_transitionActive { false };
     qulonglong                           m_activeTransitionSerial { 0 };

@@ -521,6 +521,7 @@ void WaywallenDisplay::cleanup() {
         hadPresentedContent =
             waywallen_presentation_controller_displayed(m_presentationState, &displayed);
         waywallen_presentation_controller_reset(m_presentationState);
+        m_colors             = {};
         m_preparedEglContent = ContentSnapshot {};
 #ifdef WW_HAVE_VULKAN
         m_preparedVkContent = ContentSnapshot {};
@@ -1514,6 +1515,19 @@ void WaywallenDisplay::tryConnect() {
         m_renderResources = resources;
     }
     auto* display = resources->display;
+    waywallen_display_set_color_transform_callback(
+        display,
+        [](void* data, const float* matrix) {
+            auto* self = callbackItem(data);
+            if (! self) return;
+            bool redraw;
+            {
+                QMutexLocker lock(&self->m_pendingMutex);
+                redraw = self->m_colors.update(self->m_presentationState, matrix);
+            }
+            if (redraw) self->update();
+        },
+        resources.get());
     if (m_windowObservationCapabilities != 0) {
         waywallen_display_set_window_observation_callback(
             display,
